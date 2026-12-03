@@ -221,6 +221,22 @@ and source paths are not promised stable across source revisions.
             text = text.replace("| language on the sign | `sign.lang` | done in `tf/0.5.0`",
                                 "| language on the sign | `sign.lang` | done in `tf/0.4.0`")
         path.write_text(text,encoding="utf8")
+    ci = ROOT / ".github/workflows/ci.yml"
+    text = ci.read_text(encoding="utf8")
+    marker = "  # Temporary #174 diagnostic job."
+    assert marker in text
+    text = text.split(marker,1)[0].rstrip()+"\n"
+    text = text.replace("--expect-duplicate-count 141 --expect-normalization-only-collision-count 25",
+                        "--expect-duplicate-count 164 --expect-normalization-only-collision-count 27")
+    # For a version-changing PR, public acquisition must still be checked
+    # against the deployed default branch, not an unpublished candidate.
+    old = "        run: python programs/check_distribution.py --mode ordinary"
+    assert old in text
+    text = text.replace(old, """        run: |
+          git fetch --depth=1 origin main
+          deployed=$(git show FETCH_HEAD:app/config.yaml | python -c 'import sys,yaml; print(yaml.safe_load(sys.stdin)["provenanceSpec"]["version"])')
+          python programs/check_distribution.py --mode ordinary --tf-version "$deployed" """.rstrip())
+    ci.write_text(text, encoding="utf8")
     historical_fixtures()
     for path in (ROOT/"tf"/OLD, ROOT/"tf-provenance"/OLD):
         if not path.is_dir():
