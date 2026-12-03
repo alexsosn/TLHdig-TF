@@ -24,7 +24,7 @@ def test_editorial_explanations_are_not_readings_or_footnotes(tmp_path):
 <join editor="AB" comment="keep me"/></meta></AOHeader>
 <body><div1><text xml:lang="Hit"><AO:Manuscripts><AO:TxtPubl>editorial</AO:TxtPubl></AO:Manuscripts>
 <P___Standard><AO:LineNrExpl> "obv." </AO:LineNrExpl></P___Standard>
-<lb lnr="Vs. I 1"/><w>a</w><AO:LineNrExpl>m<del_in/></AO:LineNrExpl><w>b<del_fin/></w>
+<lb lnr="Vs. I 1" cu="&#x12000;&#x12001;"/><w>a</w><AO:LineNrExpl>m<del_in/></AO:LineNrExpl><w>b<del_fin/></w>
 <AO:LineNrExpl><laes_fin/></AO:LineNrExpl></text></div1></body></AOxml>'''
     (root/"editorial.xml").write_bytes(raw)
     api = convert.build(root.parent,tmp_path/"tf")
