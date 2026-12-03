@@ -1,0 +1,79 @@
+name: Stage Beta 0.4 release candidate (temporary)
+on:
+  push:
+    branches: [upstream/beta-0.4-recovery-tail]
+    paths: [.github/workflows/stage-beta04-release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/upstream/beta-0.4-recovery-tail'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Prepare versioned code, docs and historical fixtures
+        run: |
+          set -euo pipefail
+          python programs/stage_beta04_release.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- programs app docs README.md KNOWN-ISSUES.md CITATION.cff .github/workflows corpus/TLHdig-0.3 tf/0.4.0 tf-provenance/0.4.0
+          git diff --cached --stat | tail -n 40
+          git commit -m 'migration(#174): version Beta 0.4 conversion as TF 0.5.0 and preserve historical fixtures'
+          git rev-parse HEAD | tee /tmp/beta04-code-commit.txt
+          python programs/check_corpus_identity.py
+          python programs/verify_patches.py
+          python -m pytest -q programs/tests/test_beta04_editorial.py programs/tests/test_beta04_contract_a.py programs/tests/test_beta04_gap_repairs.py
+      - name: Build actual versioned artifact
+        run: |
+          set -o pipefail
+          python programs/build.py 2>&1 | tee /tmp/beta04-release-build.log
+      - name: Validate exact prepared commit and all 18 gates
+        run: |
+          set -o pipefail
+          export TLHDIG_CODE_COMMIT="$(cat /tmp/beta04-code-commit.txt)"
+          python programs/validate_current.py 2>&1 | tee /tmp/beta04-release-validation.log
+          python programs/check_build_manifest.py
+          python programs/research_weblink_ids.py --expect-duplicate-count 164 --expect-normalization-only-collision-count 27 --summary
+      - name: Generate exact artifact feature documentation
+        run: |
+          python programs/build_feature_docs.py
+          python programs/check_docs.py
+          python programs/publish_dataset.sh
+          git add -A -- docs/features reports
+          python -m pytest programs/tests -q
+          python programs/check_build_manifest.py
+      - name: Commit and push only fully validated candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/beta04-code-commit.txt)"
+          test "$(git ls-remote origin refs/heads/upstream/beta-0.4-recovery-tail | cut -f1)" = "$GITHUB_SHA"
+          git diff --cached --stat | tail -n 35
+          git commit -m 'build(#174): stage validated TLHdig Beta 0.4 TF 0.5.0 graph and feature documentation'
+          python programs/check_build_manifest.py
+          git push origin HEAD:refs/heads/upstream/beta-0.4-recovery-tail
+      - name: Cold HOME browser against newly staged local artifact
+        env:
+          TLHDIG_BROWSER_SMOKE: "1"
+        run: python -m pytest programs/tests/test_browser_product_smoke.py -q -s
+      - name: Preserve build and validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beta04-release-candidate-evidence
+          path: |
+            /tmp/beta04-code-commit.txt
+            /tmp/beta04-release-build.log
+            /tmp/beta04-release-validation.log
+            tf/0.5.0/BUILD-MANIFEST.json
+            reports/
