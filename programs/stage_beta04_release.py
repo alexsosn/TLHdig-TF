@@ -85,8 +85,9 @@ def main():
                              ('10.5281/zenodo.20328284','10.5281/zenodo.24373727'),
                              ('  note:\n', '  lineexpl:\n    label: "{line_explanation}"\n    hidden: true\n\n  note:\n')])
     # Current-facing documentation only. Historical research reports remain unchanged.
-    from tests.test_install_contract import CURRENT_FACING
-    for rel in CURRENT_FACING:
+    import runpy
+    current_facing = runpy.run_path(str(P/'tests/test_install_contract.py'))['CURRENT_FACING']
+    for rel in current_facing:
         if rel in ("app/config.yaml", "KNOWN-ISSUES.md", ".github/workflows/ci.yml"):
             continue
         path = ROOT / rel
