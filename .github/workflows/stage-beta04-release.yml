@@ -50,11 +50,10 @@ jobs:
         run: |
           python programs/build_feature_docs.py
           python programs/check_docs.py
-          python programs/publish_dataset.sh
+          bash programs/publish_dataset.sh
           git add -A -- docs/features reports
-          python -m pytest programs/tests -q
           python programs/check_build_manifest.py
-      - name: Commit and push only fully validated candidate
+      - name: Commit and push validated graph to draft migration branch
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$(cat /tmp/beta04-code-commit.txt)"
@@ -63,6 +62,8 @@ jobs:
           git commit -m 'build(#174): stage validated TLHdig Beta 0.4 TF 0.5.0 graph and feature documentation'
           python programs/check_build_manifest.py
           git push origin HEAD:refs/heads/upstream/beta-0.4-recovery-tail
+      - name: Full regression suite against newly staged candidate
+        run: python -m pytest programs/tests -q
       - name: Cold HOME browser against newly staged local artifact
         env:
           TLHDIG_BROWSER_SMOKE: "1"
