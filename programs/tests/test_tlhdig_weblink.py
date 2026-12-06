@@ -33,8 +33,13 @@ def test_released_identity_census_has_all_duplicate_groups():
     assert (tf_dir / "otype.tf").is_file(), "identity census requires the current TF artifact"
     data = report(tf_dir)
     assert data["tf_version"] == TF_VERSION
-    assert data["duplicate_docid_count"] == 141
-    assert data["documents_in_duplicate_groups"] > data["duplicate_docid_count"]
+    # Independent Beta 0.4 source-header census; confirmed against the shipped graph.
+    assert data["document_count"] == 24128
+    assert data["distinct_docid_count"] == 23955
+    assert data["duplicate_docid_count"] == 164
+    assert data["documents_in_duplicate_groups"] == 337
+    assert data["normalization_only_collision_count"] == 27
+    assert data["unsupported_lookup_docid_count"] == 32
 
 
 def test_normalize_tlhdig_id_is_conservative():
