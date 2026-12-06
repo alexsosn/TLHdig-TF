@@ -27,8 +27,10 @@ jobs:
           python programs/stage_beta04_release.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- programs app docs README.md KNOWN-ISSUES.md CITATION.cff .github/workflows corpus/TLHdig-0.3
+          git add -A -- programs app docs README.md KNOWN-ISSUES.md CITATION.cff corpus/TLHdig-0.3
           git add -u -- tf/0.4.0 tf-provenance/0.4.0
+          git diff --exit-code HEAD -- .github/workflows
+          git diff --cached --exit-code -- .github/workflows
           git diff --cached --stat | tail -n 40
           git commit -m 'migration(#174): version Beta 0.4 conversion as TF 0.5.0 and preserve historical fixtures'
           git rev-parse HEAD | tee /tmp/beta04-code-commit.txt
@@ -53,6 +55,13 @@ jobs:
           bash programs/publish_dataset.sh
           git add -A -- docs/features reports
           python programs/check_build_manifest.py
+      - name: Preserve validated candidate bundle before push
+        run: |
+          tar -czf /tmp/beta04-validated-graph.tar.gz tf/0.5.0 tf-provenance/0.5.0 docs/features
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beta04-validated-graph
+          path: /tmp/beta04-validated-graph.tar.gz
       - name: Commit and push validated graph to draft migration branch
         run: |
           set -euo pipefail
