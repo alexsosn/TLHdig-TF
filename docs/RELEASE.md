@@ -2,7 +2,7 @@
 
 TLHdig-TF is currently pre-alpha. `main` carries one supported current generated corpus; generated pre-1.0 snapshots are not a compatibility contract. Git history and intentionally cut GitHub tags/releases preserve development history when needed.
 
-The current artifact is `tf/<TF_VERSION>` with the optional provenance module at `tf-provenance/<TF_VERSION>`. At present `TF_VERSION` is `0.4.0`. During pre-alpha, the contents of that directory may be replaced when the converter or schema changes.
+The current artifact is `tf/<TF_VERSION>` with the optional provenance module at `tf-provenance/<TF_VERSION>`. At present `TF_VERSION` is `0.5.0`. During pre-alpha, the contents of that directory may be replaced when the converter or schema changes.
 
 ## Normal build sequence
 

@@ -8,7 +8,7 @@ from tlhdig import prepared_source, repair
 from tlhdig.paths import ROOT, PROGRAMS, REPORTS
 from functools import partial
 
-CORPUS = ROOT / 'corpus' / 'TLHdig-0.3'
+CORPUS = ROOT / 'programs/tests/fixtures/beta03/corpus'
 PATCHES = ROOT / 'programs/tests/fixtures/beta03/patches.yaml'
 prepare_legacy = partial(prepared_source.prepare, corpus=CORPUS, manifest=PATCHES)
 

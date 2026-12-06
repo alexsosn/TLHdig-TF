@@ -16,7 +16,7 @@ from tlhdig import convert, repair, signs, source
 from tlhdig.paths import CORPUS as ACTIVE_CORPUS, PATCHES as ACTIVE_PATCHES, ROOT
 
 # Historical malformed source remains a regression fixture, not current corpus policy.
-CORPUS = ROOT / 'corpus' / 'TLHdig-0.3'
+CORPUS = ROOT / 'programs/tests/fixtures/beta03/corpus'
 PATCHES = ROOT / 'programs/tests/fixtures/beta03/patches.yaml'
 
 REL = "CTH 479_XML_BESRIT/KBo 41.49+.xml"

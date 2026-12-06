@@ -12,7 +12,7 @@ from tlhdig import repair
 import source_recovery_inventory as inventory
 from tlhdig.paths import ROOT
 
-LEGACY_CORPUS = ROOT / 'corpus' / 'TLHdig-0.3'
+LEGACY_CORPUS = ROOT / 'programs/tests/fixtures/beta03/corpus'
 LEGACY = ROOT / 'programs/tests/fixtures/beta03'
 
 

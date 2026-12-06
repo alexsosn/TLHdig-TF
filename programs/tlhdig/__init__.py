@@ -4,7 +4,7 @@ Source : TLHdig Beta 0.4, Zenodo 10.5281/zenodo.24373727 (CC-BY-4.0)
 Layout : see ../../docs/TF-CONVERSION-PLAN.md
 """
 SOURCE_VERSION = "0.4"      # upstream TLHdig release
-TF_VERSION = "0.4.0"        # this ontology + converter (kept separate, plan §9)
+TF_VERSION = "0.5.0"        # this ontology + converter (kept separate, plan §9)
 
 # Provenance features live in a separate Text-Fabric module, loaded only when wanted.
 #

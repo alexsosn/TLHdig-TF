@@ -4,7 +4,7 @@ message: >-
   Cite the source dataset, not this conversion, for any Hittitological claim.
   Cite this repository only when the conversion itself is what you are discussing.
 type: software
-version: "0.4.0"
+version: "0.5.0"
 authors:
   - family-names: Sosnovshchenko
     given-names: Oleksandr
@@ -15,7 +15,7 @@ abstract: >-
   Converter and Text-Fabric dataset for TLHdig, the largest digital corpus of Hittite
   cuneiform transliterations. The code is MIT; the corpus under corpus/ and the
   generated dataset under tf/ are CC-BY-4.0, inherited from the source dataset, which
-  must be attributed. The current tf/0.4.0 build is an integration prototype and is not
+  must be attributed. The current tf/0.5.0 build is an integration prototype and is not
   suitable for research conclusions -- see KNOWN-ISSUES.md.
 keywords:
   - Hittite
@@ -25,8 +25,8 @@ keywords:
   - digital philology
 references:
   - type: dataset
-    title: "Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.3"
-    doi: 10.5281/zenodo.20328284
+    title: "Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.4"
+    doi: 10.5281/zenodo.24373727
     year: 2026
     license: CC-BY-4.0
     url: "https://www.hethport.uni-wuerzburg.de/TLHdig/"

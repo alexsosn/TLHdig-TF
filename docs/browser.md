@@ -30,7 +30,7 @@ repository before launching to get the current moving pre-alpha artifact.
 
 The smoke uses the pinned Text-Fabric `tf.browser.web.setup()` and actual
 Flask routes with a fresh isolated HOME, rather than a mock web server.
-The app identity, version `0.4.0`, current source checkout and missing optional
+The earlier app identity, version `0.4.0`, current source checkout and missing optional
 provenance are checked. It verified home, passage, morphology-query and CSS
 responses (all HTTP 200). A separate [real CLI-process and online release
 smoke](https://github.com/alexsosn/TLHdig-TF/actions/runs/44378687539)
@@ -96,7 +96,7 @@ The **first measured cold browser run** on GitHub-hosted Ubuntu with Python
 |---|---:|
 | Browser kernel setup | 286.03 seconds |
 | Peak RSS | 11,977,656 KiB (about 11.4 GiB) |
-| Current artifact | TF 0.4.0 |
+| Historical measured artifact | TF 0.4.0 |
 | Route checks | Home, passage, query and app CSS all passed |
 
 Evidence: [Actions run 44358055538](https://github.com/alexsosn/TLHdig-TF/actions/runs/44358055538)
@@ -118,7 +118,7 @@ features needed by your question:
 ```python
 from tf.fabric import Fabric
 
-TF = Fabric(locations="tf/0.4.0")
+TF = Fabric(locations="tf/0.5.0")
 api = TF.load("sym after trans lemma morph gloss docid lnno")
 ```
 
@@ -129,11 +129,11 @@ Do not use `loadAll()` merely to run a small selective query.
 `tf alexsosn/TLHdig-TF` and `use("alexsosn/TLHdig-TF")` use
 Text-Fabric's GitHub acquisition and may prefer the **latest release** to
 `main`. The release publication/distribution gate checks that the
-downloadable `tf-0.4.0.zip` matches the current main artifact.
+downloadable `tf-0.5.0.zip` matches the current main artifact.
 For online acquisition, install the additional backend dependencies and see
 [Install and load](install.md#b--text-fabric-acquisition).
 
-The published ZIP and latest-release identity were verified after the
+The historical 0.4.0 ZIP and latest-release identity were verified after the
 2026-11-18 rebuild. The [cold-home online acceptance run
 44378687539](https://github.com/alexsosn/TLHdig-TF/actions/runs/44378687539)
 subsequently loaded release `tlhdig-0.3_tf-0.4.0` (tag commit
@@ -177,4 +177,4 @@ offsets or detailed repair provenance should use the separate
 
 For reproducibility, record the source/TF version, selected query features,
 and any filters on damage and cuneiform alignment. The current pre-alpha
-`tf/0.4.0` tree can be rebuilt and replaced without a schema-version bump.
+`tf/0.5.0` tree can be rebuilt and replaced without a schema-version bump.

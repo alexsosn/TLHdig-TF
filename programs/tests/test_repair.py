@@ -307,7 +307,7 @@ def test_offset_map_against_the_real_manifest():
     assert checked > 3_000, checked  # independently observed Beta 0.4 candidate floor; every exact start is checked
 
     # Preserve the larger historical stress corpus independently of active patches.
-    legacy = CORPUS.parent / 'TLHdig-0.3'
+    legacy = PATCHES.parent / 'tests/fixtures/beta03/corpus'
     old = repair.read_manifest(PATCHES.parent / 'tests/fixtures/beta03/patches.yaml')
     count = 0
     for rel, (sha, patches) in old.items():
