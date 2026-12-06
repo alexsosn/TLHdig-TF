@@ -9,18 +9,18 @@
 
 ## Description
 
-position of the event within <meta>
+position of an editorial event within meta, or 1-based line explanation order within its source document
 
 ## Release metadata
 
 - **Value type:** int
-- **TF artifact version:** 0.4.0
-- **Source version:** 0.3
-- **Source DOI:** 10.5281/zenodo.20328284
+- **TF artifact version:** 0.5.0
+- **Source version:** 0.4
+- **Source DOI:** 10.5281/zenodo.24373727
 - **Source license:** CC-BY-4.0
 - **Feature license:** CC-BY-4.0
-- **Attribution:** Derived from TLHdig 0.3 (Hethitologie-Portal Mainz), CC-BY-4.0. Cite the source dataset, doi:10.5281/zenodo.20328284, not this conversion.
+- **Attribution:** Derived from TLHdig 0.4 (Hethitologie-Portal Mainz), CC-BY-4.0. Cite the source dataset, doi:10.5281/zenodo.24373727, not this conversion.
 
 ---
 
-Generated from the shipped Text-Fabric header at `tf/0.4.0/order.tf`; corpus feature semantics are checked against `programs/tlhdig/featuremeta.py`.
+Generated from the shipped Text-Fabric header at `tf/0.5.0/order.tf`; corpus feature semantics are checked against `programs/tlhdig/featuremeta.py`.

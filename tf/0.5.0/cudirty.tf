@@ -1,0 +1,16 @@
+@node
+@attribution=Derived from TLHdig 0.4 (Hethitologie-Portal Mainz), CC-BY-4.0. Cite the source dataset, doi:10.5281/zenodo.24373727, not this conversion.
+@description=lb/@cuDirty flag
+@language=hit
+@license=CC-BY-4.0
+@name=TLHdig
+@sourceDoi=10.5281/zenodo.24373727
+@sourceLicense=CC-BY-4.0
+@sourceVersion=0.4
+@title=Thesaurus Linguarum Hethaeorum digitalis
+@valueType=str
+@version=0.5.0
+@writtenBy=Text-Fabric
+@dateWritten=2026-12-06T10:13:34+00:00Z
+
+6653986,6800734-6800736	1
