@@ -22,7 +22,9 @@ jobs:
       - name: Validate current artifact
         run: python programs/validate_current.py
       - name: Show generated current build manifest
-        run: cat tf/0.4.0/BUILD-MANIFEST.json
+        run: |
+          version=$(PYTHONPATH=programs python -c 'from tlhdig import TF_VERSION; print(TF_VERSION)')
+          cat "tf/$version/BUILD-MANIFEST.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
