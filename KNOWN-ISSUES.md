@@ -21,7 +21,7 @@ Twenty source files have hash-bound syntax repairs. The raw source is immutable.
 Two retained legacy crossing repairs (KUB 33.98 and KUB 12.24) remain in
 `programs/known_lossy.txt`; the current sign round-trip reports zero filtered
 loss, but the boundary interpretation is not thereby proven. AT 454 remains
-the one document on the Contract A exception ledger. See
+the one document on the Contract A exception ledger. Strict word-span verification skips 30 words under the known-lossy policy and 832 words under the AT 454 exception; all eight separately reviewed repaired intervals pass. The current structure census has no top-level word deficit. See
 [Contract A](reports/contract_a_graph.md) for precise checked/skipped counts;
 eight other repaired source intervals are verified individually, not exempted.
 The previous Beta 0.3 crossing-tag and exception census reports are historical.
@@ -40,6 +40,7 @@ line-address validation. Upstream links must fail closed on ambiguous identities
 There are 998 incomplete source analysis records after attested normalization
 and 47 dangling first selectors. Preserve their raw values and uncertainty;
 do not infer an unattested selection. Run `python programs/check_morph.py` locally for per-record diagnostics (generated TSV is not committed).
+Effective `sign.lang` is a source-faithful label, not a validated language classification: 2,264 signs carry nine noncanonical source values (including `ign`, `Lin` and escaped markup). See [#177](https://github.com/alexsosn/TLHdig-TF/issues/177) before aggregating language statistics. No speculative alias mapping is applied.
 New `lineexpl` nodes are adjacent editorial anchors, not readings or footnotes.
 Some header data remain explicitly unpreserved (see [tag inventory](reports/tags.md)).
 Raw-only element declarations do not guarantee that markup outside words survives
