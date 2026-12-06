@@ -232,7 +232,7 @@ sign → word → line → column → surface → document
 
 Additional structures such as `paragraph` and `colon` coexist with analytical and
 relational overlays including `analysis`, `lex`, `cluster`, `fragment`, `joinstmt`, `note`,
-`edit` and `docgroup`.
+`edit`, `lineexpl` and `docgroup`.
 
 Manuscript apparatus is occurrence-based. Each source entry is a `fragment`; every source
 join statement is retained as a `joinstmt`, including duplicates and unresolved or
@@ -243,7 +243,7 @@ no reverse or transitive join is inferred. Lines point to block-scoped fragment 
 with `witness`; `witness_resolution=unique|ambiguous` makes duplicate-siglum resolution
 explicit.
 
-In 0.5.0, source-declared language is also propagated deterministically to readable sign
+Source-declared language is propagated deterministically to readable sign
 slots as `sign.lang`: word `@lg` overrides active colon `@lg`, which overrides line `@lg`,
 which overrides text `xml:lang`. Empty values and exact `XXXlang` fall through, other raw
 labels are preserved, and technical anchor slots never receive a language. The independent
@@ -300,8 +300,8 @@ current reports include:
 - [`reports/manuscript-joins.md`](reports/manuscript-joins.md) — independent repaired-source
   to shipped-graph conservation for fragment occurrences, join statements, witnesses and
   the non-inferred `joined` projection;
-- [`reports/crossing-tag-review.md`](reports/crossing-tag-review.md) — repairs awaiting
-  philological review;
+- [`programs/patches.yaml`](programs/patches.yaml) — current hash-bound source repairs;
+  the earlier [`reports/crossing-tag-review.md`](reports/crossing-tag-review.md) is historical;
 - [`reports/structure.md`](reports/structure.md) and [`reports/tags.md`](reports/tags.md) —
   structural and source-tag checks.
 
@@ -319,17 +319,18 @@ research documents and reports rather than in this front page.
 
 ```text
 app/                    Text-Fabric app configuration
-corpus/TLHdig-0.3/      upstream source data, unmodified
+corpus/TLHdig-0.4/      pinned upstream source data, byte-preserved
 docs/                   research, design and integration documentation
 programs/tlhdig/        converter implementation
 programs/tests/         pytest suite
+programs/tests/fixtures/beta03/corpus/  historical source fixtures (CC-BY-4.0)
 programs/check_*.py     corpus-scale validation gates
 reports/                generated validation output
 tf/0.5.0/               current generated Text-Fabric dataset
 tf-provenance/0.5.0/    current optional source-provenance module
 ```
 
-Two version numbers are intentionally separate: `sourceVersion = 0.3` identifies the
+Two version numbers are intentionally separate: `sourceVersion = 0.4` identifies the
 upstream TLHdig release, while `tfVersion = 0.5.0` identifies this conversion model and
 build.
 
@@ -358,7 +359,8 @@ The source data and the generated dataset are licensed separately from the conve
 |---|---|---|
 | `corpus/**` | **CC-BY-4.0** | upstream TLHdig source data |
 | `tf/**` and `tf-provenance/**` | **CC-BY-4.0** | generated adaptations of the source corpus |
-| code and repository documentation | **MIT** | converter, tests and project documentation |
+| `programs/tests/fixtures/beta03/corpus/**` | **CC-BY-4.0** | historical source samples for regression tests |
+| code and repository documentation | **MIT** | converter, test code and project documentation |
 
 Each `.tf` file carries source attribution and licence metadata so that the derived data
 remain identifiable when copied out of the repository. GitHub's repository-level licence
