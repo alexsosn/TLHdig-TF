@@ -251,3 +251,29 @@ def test_dataset_verifier_needs_a_manifest(tmp_path):
 
 def test_install_docs_point_at_the_dataset_verifier():
     assert "verify_dataset.py" in _read("docs/install.md")
+
+
+def test_release_notes_attribute_verification_to_the_right_tool():
+    """The release page must not tell a downloader to run the checkout verifier.
+
+    `check_build_manifest.py` recomputes input, converter and provenance-module
+    identities, none of which the asset carries, and it is bound by the manifest's own
+    code identity, so it must not grow consumer options. A downloaded copy's own
+    question -- are these the bytes the shipped manifest says they are -- is
+    `verify_dataset.py`'s.
+    """
+    import publish_release
+
+    notes = publish_release.release_notes(publish_release.TAG)
+
+    assert "verify_dataset.py" in notes
+    if "check_build_manifest.py" in notes:
+        assert "repository checkout" in notes, (
+            "naming the checkout verifier without saying it verifies a checkout "
+            "invites a downloader to run it against an asset that cannot satisfy it"
+        )
+
+    # A release page is read outside any checkout, so its references must be links
+    # pinned to this release's own tag, not bare repository-relative paths.
+    for target in ("docs/install.md", "KNOWN-ISSUES.md", "programs/verify_dataset.py"):
+        assert f"/blob/{publish_release.TAG}/{target}" in notes

@@ -21,6 +21,11 @@ repaired/
 reports/*.tsv
 reports/*.txt
 
+# The distribution gate's own output: a snapshot of what the *live* release resolved to
+# when the gate last ran. Committing it would publish a "passed" claim that the next
+# rebuild can silently falsify (#47).
+reports/distribution-status.json
+
 # TF's binary cache: regenerated on first load, not part of the dataset
 tf/**/.tf/
 *.tfx

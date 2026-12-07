@@ -34,6 +34,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import distribution  # noqa: E402
 from tlhdig import SOURCE_VERSION, TF_VERSION  # noqa: E402
 from tlhdig.paths import ROOT  # noqa: E402
 
@@ -120,6 +121,43 @@ def validate_release_asset_digest(release: dict, name: str, expected: str) -> No
         )
 
 
+def release_notes(tag: str) -> str:
+    """Default release notes.
+
+    These are the first thing a downloader reads, so they must not misattribute
+    verification. ``check_build_manifest.py`` verifies a *repository checkout*; the
+    asset deliberately carries neither the inputs nor the provenance module it needs.
+    What a downloaded copy can be checked against is its own shipped per-file hashes,
+    which is ``verify_dataset.py``'s narrower job. Guarded by
+    ``test_install_contract.py``.
+    """
+    blob = f"https://github.com/{distribution.ORG}/{distribution.REPO}/blob/{tag}"
+    cached = (
+        f"~/text-fabric-data/github/{distribution.ORG}/{distribution.REPO}"
+        f"/tf/{TF_VERSION}"
+    )
+    return (
+        f"Pre-alpha download snapshot of the current Text-Fabric artifact "
+        f"`tf/{TF_VERSION}` for upstream TLHdig {SOURCE_VERSION}.\n\n"
+        f"This release exists so Text-Fabric can fetch the dataset as a single "
+        f"`{ASSET}` asset instead of walking the GitHub contents API. It is **not** "
+        f"a compatibility promise and carries no certification; `main` holds one "
+        f"mutable current artifact during pre-alpha.\n\n"
+        f"Install and load instructions: [docs/install.md]({blob}/docs/install.md).\n"
+        f"Known limitations: [KNOWN-ISSUES.md]({blob}/KNOWN-ISSUES.md).\n\n"
+        f"The asset unpacks flat into `tf/{TF_VERSION}/` and includes "
+        f"`BUILD-MANIFEST.json`, so a downloaded copy can be checked against its "
+        f"own build record with "
+        f"[programs/verify_dataset.py]({blob}/programs/verify_dataset.py) "
+        f"from a checkout of this repository:\n\n"
+        f"```bash\npython programs/verify_dataset.py {cached}\n```\n\n"
+        f"That compares every main-module file with the manifest's per-file hashes. "
+        f"`check_build_manifest.py` is a wider, different check: it verifies a "
+        f"repository checkout -- inputs, converter identity and the provenance "
+        f"module -- none of which this asset carries."
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
 
@@ -190,23 +228,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"HEAD           {head}")
         print(f"manifest code  {code_commit}")
 
+        notes = args.notes or release_notes(args.tag)
+
+        print("\n--- release notes ---")
+        print(notes)
+        print("--- end notes ---")
+
         if not args.publish:
             print("\ndry run; pass --publish to create or replace the release")
             return 0
-
-        notes = args.notes or (
-            f"Pre-alpha download snapshot of the current Text-Fabric artifact "
-            f"`tf/{TF_VERSION}` for upstream TLHdig {SOURCE_VERSION}.\n\n"
-            f"This release exists so Text-Fabric can fetch the dataset as a single "
-            f"`{ASSET}` asset instead of walking the GitHub contents API. It is **not** "
-            f"a compatibility promise and carries no certification; `main` holds one "
-            f"mutable current artifact during pre-alpha.\n\n"
-            f"Install and load instructions: `docs/install.md`.\n"
-            f"Known limitations: `KNOWN-ISSUES.md`.\n\n"
-            f"The asset unpacks flat into `tf/{TF_VERSION}/` and includes "
-            f"`BUILD-MANIFEST.json`, so `python programs/check_build_manifest.py` can "
-            f"verify it."
-        )
 
         existing = subprocess.run(
             ["gh", "release", "view", args.tag, "--json", "tagName"],
@@ -238,7 +268,6 @@ def main(argv: list[str] | None = None) -> int:
         # Independently verify the actual GitHub-hosted archive against the
         # just-built local bytes before claiming that acquisition is safe.
         import hashlib
-        import distribution
         with asset.open("rb") as stream:
             expected_digest = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
         release = json.loads(_run([
