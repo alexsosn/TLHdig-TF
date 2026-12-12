@@ -297,3 +297,32 @@ def test_beta04_eligible_documents_convert_to_source_backed_readings(tmp_path):
         return [F.sym.v(s) for s in L.d(line, otype="sign") if F.sym.v(s)]
     assert line_text("CTH 208_XML_TLH/KBo 28.76.xml", "2′") == ["a", "na", "D", "UTU", "ši"]
     assert line_text("CTH 250_XML_TLH/KUB 12.37.xml", "II(?) 3′") == ["A", "NA", "1"]
+
+
+def test_converted_documents_leave_no_readable_text_behind():
+    """The census skips SOURCES, so prove nothing readable is left in them.
+
+    Blank every byte the converter turns into inferred words (the regions
+    hold only balanced wrappers and self-closing markers, so equal-length
+    spaces keep the XML well-formed), then run the independent residual
+    census over what remains: readable text after a gap or paragraph break
+    inside a converted line would be dropped by converter and gate alike.
+    """
+    import importlib.util
+    from lxml import etree as LE
+
+    spec = importlib.util.spec_from_file_location(
+        "check_sign_language_residual",
+        Path(__file__).resolve().parents[1] / "check_sign_language.py")
+    checker = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = checker     # its dataclasses resolve through here
+    spec.loader.exec_module(checker)
+    for rel in sorted(ELIGIBLE):
+        data, spans, text_el, text_span = _source_shape(rel)
+        regions, _ = convert._pilot_unwrapped_regions(rel, text_el, text_span, spans, data)
+        blanked = bytearray(data)
+        for pieces in regions.values():
+            for a, b in pieces:
+                blanked[a:b] = b" " * (b - a)
+        rest = LE.fromstring(bytes(blanked)).find("body/div1/text")
+        assert checker.unwrapped_residual_lines(rest) == 0, rel

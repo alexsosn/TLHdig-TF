@@ -31,7 +31,11 @@ Nested source word boundaries and unwrapped readings still need scholarly review
 `<w>` elements. Nine documents whose source has no `<w>` at all, each inspected
 on its own bytes, are converted from source as `inferred=1` words: 879 signs
 on 125 lines (KBo 31.40, KBo 28.72, 28.76, 28.78, 28.79, KUB 12.37,
-DBH 46/2.116, KBo 19.88, KBo 8.25). **221 lines in 75 other documents still
+DBH 46/2.116, KBo 19.88, KBo 8.25). Upstream declares KBo 28.72, 28.76,
+28.78 and 28.79 Hittite (`xml:lang` and every `lg` are `Hit`), although they
+are Akkadian letters and their 60 siblings in CTH 208 declare `Akk`; the
+conversion copies the source value, so their 489 signs answer `lang=Hit`
+queries. Exclude them from Hittite counts. **221 lines in 75 other documents still
 have readable text outside every `<w>` that is not in the graph**; those
 lines hold only what their `<w>` elements carry, or a technical anchor. They
 include six further documents with no `<w>` whose shape differs (Or. 95_3,
