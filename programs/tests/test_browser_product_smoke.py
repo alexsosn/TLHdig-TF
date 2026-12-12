@@ -18,6 +18,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "TLHDIG_BROWSER_SMOKE_JSON="
 
+sys.path.insert(0, str(ROOT / "programs"))
+from tlhdig import TF_VERSION  # noqa: E402
+
 # Compare raw TF hits, not the browser's potentially condensed HTTP results.
 RESEARCH_QUERY = r'''
 def research_result(api):
@@ -58,7 +61,7 @@ TF = Fabric(locations=os.environ["TLHDIG_SELECTIVE_DATA"])
 api = TF.load("sym after trans lemma morph gloss docid lnno")
 assert api, "selective Fabric load failed"
 load_seconds = round(perf_counter() - start, 2)
-assert TF.features["otype"].metaData.get("version") == "0.4.0"
+assert TF.features["otype"].metaData.get("version") == os.environ["TLHDIG_EXPECTED_TF_VERSION"]
 result = research_result(api)
 result["load_seconds"] = load_seconds
 print("TLHDIG_BROWSER_SMOKE_JSON=" + json.dumps(result, sort_keys=True), flush=True)
@@ -283,8 +286,7 @@ def test_browser_root_passage_query_and_css_from_clean_home(tmp_path):
     # flat feature files, never TF's generated binary cache or provenance.
     selective_data = tmp_path / "selective-data"
     selective_data.mkdir()
-    for feature in (ROOT / "tf" / "0.4.0").glob("*.tf"):
-        shutil.copy2(feature, selective_data / feature.name)
+    copy_feature_files(ROOT / "tf" / TF_VERSION, selective_data)
     assert (selective_data / "otype.tf").is_file()
     selective_home = tmp_path / "selective-home"
     selective_home.mkdir()
@@ -293,6 +295,7 @@ def test_browser_root_passage_query_and_css_from_clean_home(tmp_path):
         "HOME": str(selective_home),
         "XDG_CACHE_HOME": str(selective_home / ".cache"),
         "TLHDIG_SELECTIVE_DATA": str(selective_data),
+        "TLHDIG_EXPECTED_TF_VERSION": TF_VERSION,
     }
     selective_process = subprocess.run(
         [sys.executable, "-c", SELECTIVE_CHILD],
@@ -323,6 +326,29 @@ def test_browser_root_passage_query_and_css_from_clean_home(tmp_path):
     result["selective_fabric"] = selective
     result["selective_cache"] = "fresh feature-only copy; OS page cache uncontrolled"
     print(json.dumps(result, indent=2))
+
+
+def copy_feature_files(source, dest):
+    """Copy only flat feature files: never TF's `.tf/` binary cache or a symlink."""
+    for feature in source.glob("*.tf"):
+        if feature.name.startswith(".") or feature.is_symlink() or not feature.is_file():
+            continue
+        shutil.copy2(feature, dest / feature.name)
+    return sorted(path.name for path in dest.iterdir())
+
+
+def test_feature_copy_skips_the_binary_cache_a_prior_load_leaves(tmp_path):
+    """The full browser runs first and leaves TF's `.tf/` cache directory inside the
+    artifact; `*.tf` matches that directory too (CI run 45516726087)."""
+    source = tmp_path / "artifact"
+    (source / ".tf").mkdir(parents=True)
+    (source / ".tf" / "otype.tfx").write_bytes(b"cache")
+    (source / "otype.tf").write_text("@node\n", encoding="utf8")
+    (source / "lemma.tf").write_text("@node\n", encoding="utf8")
+    dest = tmp_path / "copy"
+    dest.mkdir()
+
+    assert copy_feature_files(source, dest) == ["lemma.tf", "otype.tf"]
 
 
 def assert_same_research_result(full, selective):
