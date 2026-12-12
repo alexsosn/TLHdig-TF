@@ -32,3 +32,16 @@ jobs:
           path: |
             reports/
             tf/*/BUILD-MANIFEST.json
+      # The validated tree itself, so a maintainer whose machine cannot hold the ~5 GB
+      # build can still commit a Linux-built, validated artifact. Still read-only: nothing
+      # is pushed back. TF's derived `.tf/` binary cache is excluded.
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: current-artifact
+          retention-days: 7
+          path: |
+            tf/
+            tf-provenance/
+            !tf/**/.tf/**
+            !tf-provenance/**/.tf/**
