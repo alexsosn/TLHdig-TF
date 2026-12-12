@@ -125,6 +125,13 @@ def tokenise_word(data: bytes) -> list[Sign]:
     pending_space = 0
     pos = 0
     n = len(data)
+    # True only between a closing wrapper that emitted a sign and the next event.
+    # AOxml writes <corr/> after the sign it qualifies; a closing wrapper emits its
+    # sign at once, so without this the mark fell into the next sign's buffer:
+    # `<d>URU</d><corr c="?"/>ša` read `ša?`. Word-final marks already reached the
+    # right sign through the trailing carry. Only the value moves; the bytes stay
+    # in source order on the following token.
+    just_closed = False
 
     def flush(sep: str = "") -> None:
         """Emit the current sign, or defer it if it carries nothing of its own.
@@ -199,6 +206,7 @@ def tokenise_word(data: bytes) -> list[Sign]:
         # --- literal text up to the next tag ---
         chunk = data[pos:text_end].decode("utf8")
         for ch in chunk:
+            just_closed = False
             if ch in SEPARATORS:
                 flush(ch)
             else:
@@ -221,6 +229,10 @@ def tokenise_word(data: bytes) -> list[Sign]:
         attrs = _attrs(m.group(3).decode("utf8"))
         pos = m.end()
 
+        qualifies_previous = (
+            tag == "corr" and just_closed and not cur.srcxml and not carry
+        )
+        just_closed = False
         if tag in WRAPPERS and not closing:
             # a wrapper starts a new sign run
             if cur.srcxml:
@@ -237,7 +249,9 @@ def tokenise_word(data: bytes) -> list[Sign]:
             flag = WRAPPERS[tag]
             if flag != "signname" and flag in stack:
                 stack.remove(flag)
+            emitted = len(signs)
             flush()
+            just_closed = len(signs) > emitted
         elif tag == "space":
             try:
                 pending_space += int(attrs.get("c", "0") or 0)
@@ -265,7 +279,10 @@ def tokenise_word(data: bytes) -> list[Sign]:
             cur.srcxml += raw
             if tag in VALUED:
                 val = attrs.get("c", "")
-                if tag == "corr":
+                if tag == "corr" and qualifies_previous:
+                    if not signs[-1].corr:
+                        signs[-1].corr = val
+                elif tag == "corr":
                     cur.corr = val
                 elif tag == "subscr":
                     cur.subscr = val

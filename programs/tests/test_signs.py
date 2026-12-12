@@ -348,3 +348,40 @@ def test_xml_whitespace_preserves_bytes_and_marker_positions():
     assert got[1].markers == [("del_in", 0), ("del_fin", 2)]
     assert "".join(s.srcxml+s.after for s in got).encode() == raw
     assert all(s.type != "empty" for s in got)
+
+
+def test_corr_after_a_closed_wrapper_qualifies_the_sign_it_follows():
+    """AOxml writes <corr/> after the sign it qualifies, also after a wrapper.
+
+    Word-final `<sGr>EGIR</sGr><corr c="?"/>` already landed on EGIR; mid-word
+    the mark moved to the next sign. Real shapes: KBo 28.72 `<d>URU</d><corr
+    c="?"/>ša`, ABoT 1.57 `<sGr>ANŠE</sGr><corr c="?"/><sGr>.KUR</sGr>...`.
+    """
+    def corr_of(src):
+        return [(t.sym, t.corr) for t in toks(src) if t.sym]
+
+    assert corr_of('<d>URU</d><corr c="?"/>ša') == [("URU", "?"), ("ša", "")]
+    assert corr_of('<sGr>ANŠE</sGr><corr c="?"/><sGr>.KUR</sGr><corr c="?"/>'
+                   '<sGr>.RA</sGr><corr c="!"/>') == [
+        ("ANŠE", "?"), ("KUR", "?"), ("RA", "!")]
+    assert corr_of('<sGr>ḪUL</sGr><corr c="!"/>-an-ni') == [
+        ("ḪUL", "!"), ("an", ""), ("ni", "")]
+    assert corr_of('<aGr><laes_in/>A</aGr><corr c="?"/><aGr>-NA</aGr>') == [
+        ("A", "?"), ("NA", "")]
+    assert corr_of('<num>1</num><corr c="?"/> <d>m</d>ku') == [
+        ("1", "?"), ("m", ""), ("ku", "")]
+    assert corr_of('<c type="sign">AŠ</c><corr c="?"/>-<c type="sign">GÌR</c>') == [
+        ("AŠ", "?"), ("GÌR", "")]
+    # Unchanged: after plain text, at word end, and the ambiguous shapes.
+    assert corr_of('te<corr c="?"/>-ir') == [("te", "?"), ("ir", "")]
+    assert corr_of('<sGr>EGIR</sGr><corr c="?"/>') == [("EGIR", "?")]
+    assert corr_of('<corr c="!"/>ú-pa') == [("ú", "!"), ("pa", "")]
+    assert corr_of('ku-<corr c="?"/>it') == [("ku", ""), ("it", "?")]
+    # Another marker in between: the mark stays where the bytes put it.
+    assert corr_of('<sGr>UTU</sGr><del_in/><corr c="?"/>ša') == [("UTU", ""), ("ša", "?")]
+
+
+def test_moving_the_corr_value_keeps_every_source_byte_in_order():
+    for src in ('<d>URU</d><corr c="?"/>ša', '<sGr>ḪUL</sGr><corr c="!"/>-an-ni',
+                '<sGr>ANŠE</sGr><corr c="?"/><sGr>.KUR</sGr><corr c="?"/>'):
+        assert "".join(t.srcxml + t.after for t in toks(src)) == src
