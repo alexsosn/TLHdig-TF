@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from tlhdig import PROVENANCE_DIR, TF_VERSION, signs, source
+from tlhdig import PROVENANCE_DIR, TF_VERSION, signs, source, unwrapped
 from tlhdig.paths import CORPUS, PROGRAMS, REPORTS, ROOT
 
 NEEDED = "otype oslots src_span src_file srcxml after"
@@ -163,7 +163,7 @@ def main() -> int:
             if inferred:
                 # Source-owned lexical range, not a forged <w>. Validate
                 # independently against original XML paragraph/line spans.
-                if rel != "CTH 170_XML_TLH/KBo 31.40.xml":
+                if rel not in unwrapped.SOURCES:
                     problems.append(f"{rel}: unexpected inferred word {w}")
                     continue
                 original_spans = source.scan(data)

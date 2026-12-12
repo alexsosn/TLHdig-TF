@@ -14,12 +14,15 @@ from pathlib import Path
 import sys
 import re
 from xml.parsers import expat
+from xml.sax.saxutils import escape, unescape
 
 from lxml import etree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from tlhdig import SOURCE_VERSION, TF_VERSION, lineref, repair, signs, source, sourcepath
+from tlhdig import (
+    SOURCE_VERSION, TF_VERSION, lineref, repair, signs, source, sourcepath, unwrapped,
+)
 from tlhdig.paths import ENCRYPTED, PATCHES, REPORTS, ROOT, corpus_files, rel
 
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
@@ -119,21 +122,27 @@ def anchor_language_problems(rows: list[tuple[int, str | None]]) -> list[str]:
 
 # CI #1397's independent source census, bound to corpus.sha256 and
 # patches.yaml in its beta04-source-evidence artifact. Includes inferred signs.
+# #158: the eight Beta 0.4 documents added to unwrapped.SOURCES contribute
+# 115 lines and 773 signs (pilot alone: 10 lines, 106 signs), all at line
+# level with a declared language; no other count moves.
 BETA04_SOURCE_COUNTS = {
     "files": 24131, "documents": 24128,
     "excluded_encrypted": 1, "excluded_unparseable": 2,
-    "source_signs": 3430499, "with_lang": 3430348,
-    "preline_signs": 16, "postline_signs": 3430483,
-    "postline_with_lang": 3430339, "words_before_first_line": 29,
-    "inferred_lines": 10, "inferred_signs": 106,
-    "inferred_postline_level_line": 106, "inferred_postline_with_lang": 106,
-    "level_line": 3321148, "level_colon": 68481, "level_word": 40485,
+    "source_signs": 3431272, "with_lang": 3431121,
+    "preline_signs": 16, "postline_signs": 3431256,
+    "postline_with_lang": 3431112, "words_before_first_line": 29,
+    "inferred_lines": 125, "inferred_signs": 879,
+    "inferred_postline_level_line": 879, "inferred_postline_with_lang": 879,
+    "level_line": 3321921, "level_colon": 68481, "level_word": 40485,
     "level_text": 234, "level_absent": 151,
-    "postline_level_line": 3321148, "postline_level_colon": 68478,
+    "postline_level_line": 3321921, "postline_level_colon": 68478,
     "postline_level_word": 40485, "postline_level_text": 228,
     "postline_level_absent": 144,
     "recovered_override_words_Hur": 12, "recovered_override_words_Luw": 3,
     "recovered_override_signs_Hur": 63, "recovered_override_signs_Luw": 11,
+    # #158 residual: post-<lb> lines whose readable text no <w> wraps, outside
+    # unwrapped.SOURCES. Known loss, frozen so that it can only change visibly.
+    "unwrapped_residual_lines": 221, "unwrapped_residual_documents": 75,
 }
 
 
@@ -183,6 +192,56 @@ def source_anchor_count(events, force_first):
     close("line")
     close("colon")
     return anchors
+
+
+# Containers whose text is not a reading of the line it sits in.
+_NOT_READING = frozenset(("w", "note", "gap", "LineNrExpl", "Manuscripts"))
+
+
+def unwrapped_residual_lines(text) -> int:
+    """Post-<lb> lines whose text outside every <w> still holds a readable token.
+
+    #158 measurement, not conversion. The converter reads only <w> elements
+    (and the documents in unwrapped.SOURCES, which the caller excludes), so such
+    text cannot reach the graph. Tag-stripped text is enough to tell whether a
+    line holds a reading; it is never used to count or place signs. Text before
+    the first <lb> is the separate pre-line population and is not counted.
+    """
+    lines: dict[int, list[str]] = {}
+    line = 0
+
+    def reading_context(el) -> bool:
+        while el is not None and el is not text:
+            if _lname(el) in _NOT_READING:
+                return False
+            el = el.getparent()
+        return True
+
+    # A tail follows the element's children, so take it at the "end" event: a
+    # paragraph that opens a new line hands its tail to that new line.
+    for event, el in ET.iterwalk(text, events=("start", "end")):
+        if not isinstance(el.tag, str):
+            continue
+        if event == "start":
+            if _lname(el) == "lb":
+                line += 1
+            if el is not text and el.text and reading_context(el):
+                lines.setdefault(line, []).append(el.text)
+        elif el is not text and el.tail and reading_context(el.getparent()):
+            lines.setdefault(line, []).append(el.tail)
+    count = 0
+    for number, parts in lines.items():
+        if number == 0:
+            continue
+        raw = escape(" ".join(parts)).encode("utf8")
+        # The tokenizer types any run of non-space characters as a reading, so
+        # also require a letter or digit: debris such as '"/>', paragraph signs
+        # and separators are not readings.
+        if any(t.type not in ("empty", "ellipsis", "unknown")
+               and any(ch.isalnum() for ch in unescape(t.sym))
+               for t in signs.tokenise_word(raw)):
+            count += 1
+    return count
 
 
 def beta04_target_problems(source_stats, graph_stats):
@@ -241,6 +300,11 @@ def _source_documents() -> tuple[dict[str, list[SourceRow]], Counter, Counter, l
         if text is None:
             stats["excluded_no_text"] += 1
             continue
+        if src_file not in unwrapped.SOURCES:
+            residual = unwrapped_residual_lines(text)
+            if residual:
+                stats["unwrapped_residual_lines"] += residual
+                stats["unwrapped_residual_documents"] += 1
 
         text_span = next(
             (sp for sp in spans if sp.tag == "text" and sp.inner_start is not None), None
@@ -275,11 +339,11 @@ def _source_documents() -> tuple[dict[str, list[SourceRow]], Counter, Counter, l
             continue
         span_for = {id(node): sp for node, sp in zip(top_words, word_spans)}
 
-        # Independently source the first unwrapped-reading pilot directly from
+        # Independently source the unwrapped-reading documents directly from
         # the original line body. Unlike the converter this does not partition
         # inferred words. It must yield the SAME sign sequence as the generated
         # graph, without trusting any TF src_span or inferred word feature.
-        pilot = src_file == "CTH 170_XML_TLH/KBo 31.40.xml"
+        pilot = src_file in unwrapped.SOURCES
         pilot_lb = iter(
             sp for sp in spans if sp.tag == "lb"
             and text_span is not None
@@ -585,6 +649,9 @@ def _write_report(
         f"- synthetic anchors: **{graph_stats['anchors']:,}** (language-free required)",
         f"- source-attested unwrapped signs: **{source_stats['inferred_signs']:,}** "
         f"on {source_stats['inferred_lines']:,} lines",
+        f"- not converted: **{source_stats['unwrapped_residual_lines']:,}** lines in "
+        f"{source_stats['unwrapped_residual_documents']:,} documents still have "
+        "readable text outside every `<w>` (#158; see KNOWN-ISSUES)",
         "",
         "## Winning source level",
         "",

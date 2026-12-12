@@ -381,10 +381,9 @@ def _has_readable_sign(data: bytes, w_spans) -> bool:
     return False
 
 
-# The first verified source class for #158 is restricted to a single original
-# record. Expansion to the 1,244 candidate lines must follow source-subtype
-# inventory, not a corpus-wide guess that all unwrapped text is lexical.
-_UNWRAPPED_PILOT = "CTH 170_XML_TLH/KBo 31.40.xml"
+# #158: only the documents in unwrapped.SOURCES, each inspected on its own source
+# bytes. Expansion must follow source-subtype inventory, not a corpus-wide guess
+# that all unwrapped text is lexical.
 
 
 def _pilot_unwrapped_regions(rel, text_el, text_span, spans, data):
@@ -394,7 +393,7 @@ def _pilot_unwrapped_regions(rel, text_el, text_span, spans, data):
     Fail closed if that shape changes. The returned offsets always address
     ORIGINAL XML bytes, never a reserialized element or a fabricated <w>.
     """
-    if rel != _UNWRAPPED_PILOT:
+    if rel not in unwrapped.SOURCES:
         return {}, set()
     if text_span is None:
         raise ValueError("unwrapped pilot has no <text> source span")
