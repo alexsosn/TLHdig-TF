@@ -181,3 +181,119 @@ def test_primary_source_unwrapped_readings_are_queryable_in_actual_tf(tmp_path):
         assert 0 <= a < b <= len(raw)
         slices.append(raw[a:b])
     assert any(b"<d>URU</d>" in piece for piece in slices)
+
+
+# Beta 0.4 source research (#158): of the 15 converted documents with no literal
+# <w>, these 9 pass the pilot's fail-closed shape check unchanged -- one <lb>
+# directly inside each <P___Standard>, no range marker owned past a boundary.
+# The other 6 fail closed for a named source reason and stay unconverted.
+ELIGIBLE = frozenset({
+    "CTH 170_XML_TLH/KBo 31.40.xml",
+    "CTH 208_XML_TLH/KBo 28.72.xml",
+    "CTH 208_XML_TLH/KBo 28.76.xml",
+    "CTH 208_XML_TLH/KBo 28.78.xml",
+    "CTH 208_XML_TLH/KBo 28.79.xml",
+    "CTH 250_XML_TLH/KUB 12.37.xml",
+    "CTH 275_XML_TLH/DBH 46_2.116.xml",
+    "CTH 275_XML_TLH/KBo 19.88.xml",
+    "CTH 275_XML_TLH/KBo 8.25.xml",
+})
+REJECTED = {
+    "CTH 275_XML_TLH/HT 20.xml": "unowned trailing range markers",
+    "CTH 275_XML_TLH/KBo 7.20.xml": "unowned trailing range markers",
+    "CTH 302_XML_TLH/DAAM 2.2.xml": "not directly inside P___Standard",
+    "CTH 302_XML_TLH/Or. 95_3.xml": "unsupported nested lexical markup AO:TabSep",
+    "CTH 49_XML_SVH/KBo 28.140.xml": "not directly inside P___Standard",
+    "CTH 832_XML_TLH/EBo 1138.xml": "not directly inside P___Standard",
+}
+# Per document: (lines recovered, non-empty signs), measured from source bytes.
+RECOVERED = {
+    "CTH 170_XML_TLH/KBo 31.40.xml": (10, 106),
+    "CTH 208_XML_TLH/KBo 28.72.xml": (35, 294),
+    "CTH 208_XML_TLH/KBo 28.76.xml": (5, 26),
+    "CTH 208_XML_TLH/KBo 28.78.xml": (6, 30),
+    "CTH 208_XML_TLH/KBo 28.79.xml": (17, 139),
+    "CTH 250_XML_TLH/KUB 12.37.xml": (15, 77),
+    "CTH 275_XML_TLH/DBH 46_2.116.xml": (11, 55),
+    "CTH 275_XML_TLH/KBo 19.88.xml": (10, 83),
+    "CTH 275_XML_TLH/KBo 8.25.xml": (16, 69),
+}
+
+
+def _source_shape(rel):
+    from lxml import etree as LE
+
+    data = (CORPUS / rel).read_bytes()
+    spans = source.scan(data)
+    text_el = LE.fromstring(data).find("body/div1/text")
+    text_span = next(sp for sp in spans if sp.tag == "text" and sp.inner_start is not None)
+    return data, spans, text_el, text_span
+
+
+def test_the_eligible_source_list_is_the_one_the_converter_reads():
+    assert unwrapped.SOURCES == ELIGIBLE
+
+
+def test_every_listed_document_has_no_word_tags_and_passes_the_shape_check():
+    for rel in sorted(ELIGIBLE):
+        data, spans, text_el, text_span = _source_shape(rel)
+        assert not any(sp.tag == "w" for sp in spans), rel
+        regions, _ = convert._pilot_unwrapped_regions(rel, text_el, text_span, spans, data)
+        signs_out = sum(
+            t.type != "empty"
+            for pieces in regions.values() for a, b in pieces
+            for t in signs.tokenise_word(data[a:b])
+        )
+        assert (len(regions), signs_out) == RECOVERED[rel], rel
+
+
+def test_documents_of_a_different_source_shape_still_fail_closed(monkeypatch):
+    import pytest
+
+    for rel, reason in REJECTED.items():
+        data, spans, text_el, text_span = _source_shape(rel)
+        assert not any(sp.tag == "w" for sp in spans), rel
+        assert rel not in unwrapped.SOURCES
+        # Unlisted: the converter leaves the document alone.
+        assert convert._pilot_unwrapped_regions(
+            rel, text_el, text_span, spans, data) == ({}, set())
+        # Listed by mistake: it refuses rather than guessing.
+        monkeypatch.setattr(unwrapped, "SOURCES", unwrapped.SOURCES | {rel})
+        with pytest.raises(ValueError, match=reason):
+            convert._pilot_unwrapped_regions(rel, text_el, text_span, spans, data)
+        monkeypatch.undo()
+
+
+def test_beta04_eligible_documents_convert_to_source_backed_readings(tmp_path):
+    """One real shard of the 8 documents added after the pilot."""
+    from tf.fabric import Fabric
+
+    added = sorted(ELIGIBLE - {REL})
+    out = tmp_path / "tf"
+    ledger = convert.Ledger()
+    assert convert.build(CORPUS, out, files=[CORPUS / r for r in added],
+                         patches={}, ledger=ledger, load=False)
+    assert ledger.converted == len(added)
+    assert ledger.marker_src == ledger.marker_fed == ledger.marker_out
+    assert ledger.marker_lost == []
+    api = Fabric(locations=str(out), silent="deep").load(
+        "lnr sym inferred src_span src_file anchor")
+    F, L = api.F, api.L
+    for rel in added:
+        doc = next(d for d in F.otype.s("document") if F.src_file.v(d) == rel)
+        words = L.d(doc, otype="word")
+        assert words and all(F.inferred.v(w) == 1 for w in words), rel
+        read = [s for s in L.d(doc, otype="sign") if not F.anchor.v(s)]
+        lines = {L.u(s, otype="line")[0] for s in read}
+        assert (len(lines), len(read)) == RECOVERED[rel], rel
+        raw = (CORPUS / rel).read_bytes()
+        for w in words:
+            a, b = (int(v) for v in F.src_span.v(w).split("-", 1))
+            assert b"<w" not in raw[a:b]
+    # Source-attested readings at their source lines, never taken from lb@cu.
+    def line_text(rel, lnr):
+        doc = next(d for d in F.otype.s("document") if F.src_file.v(d) == rel)
+        line = next(n for n in L.d(doc, otype="line") if F.lnr.v(n) == lnr)
+        return [F.sym.v(s) for s in L.d(line, otype="sign") if F.sym.v(s)]
+    assert line_text("CTH 208_XML_TLH/KBo 28.76.xml", "2′") == ["a", "na", "D", "UTU", "ši"]
+    assert line_text("CTH 250_XML_TLH/KUB 12.37.xml", "II(?) 3′") == ["A", "NA", "1"]

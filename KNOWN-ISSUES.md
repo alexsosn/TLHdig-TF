@@ -26,7 +26,20 @@ the one document on the Contract A exception ledger. Strict word-span verificati
 eight other repaired source intervals are verified individually, not exempted.
 The previous Beta 0.3 crossing-tag and exception census reports are historical.
 Nested source word boundaries and unwrapped readings still need scholarly review.
-Only the explicitly modeled source-backed unwrapped pilot is promoted to words.
+
+**Readings outside `<w>` (#158).** The converter reads transliteration only from
+`<w>` elements. Nine documents whose source has no `<w>` at all, each inspected
+on its own bytes, are converted from source as `inferred=1` words: 879 signs
+on 125 lines (KBo 31.40, KBo 28.72, 28.76, 28.78, 28.79, KUB 12.37,
+DBH 46/2.116, KBo 19.88, KBo 8.25). **221 lines in 75 other documents still
+have readable text outside every `<w>` that is not in the graph**; those
+lines hold only what their `<w>` elements carry, or a technical anchor. They
+include six further documents with no `<w>` whose shape differs (Or. 95_3,
+KBo 7.20, HT 20, DAAM 2.2, KBo 28.140, EBo 1138), and single lines where the
+source leaves part or all of a line unwrapped inside `<P___Standard>` (e.g.
+KBo 13.67 Vs. 13′, VBoT 83 rev. 2′, KUB 57.68 rev., KBo 43.66+ colophon). The
+line-level `cu` of those lines shows the missing signs. See
+[the research note](docs/research-plan-unwrapped-source-158.md#beta-04-source-inventory).
 
 ## Addressing
 

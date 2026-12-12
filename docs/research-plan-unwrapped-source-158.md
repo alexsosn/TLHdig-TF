@@ -91,3 +91,44 @@ nested-word class in #159 is **not** assumed to match the pilot. Inspect
 each class on its own source bytes before widening any rule. No new
 version directories, rebuilt historical artifacts, sidecars or general
 TEI converter are needed.
+
+## Beta 0.4 source inventory
+
+Measured on the pinned Beta 0.4 source after repairs (all 24,128 converted
+documents), from source bytes only. A post-`<lb>` line counts when text
+outside every `<w>` -- and outside line explanations, notes, gaps and
+manuscript blocks -- contains a token with a letter or digit. Two
+independently written rules (a regex inventory and the tokenizer-based census
+in `programs/check_sign_language.py`) agree: **221 unconverted lines in
+75 documents**, after the nine converted documents below. Beta 0.3 had
+1,244 candidate lines by a different, cu-based measure; most of that
+population is wrapped in Beta 0.4.
+
+| class | lines | documents | status |
+|---|---:|---:|---|
+| no `<w>` in the document, passes the pilot's shape check | 125 | 9 | converted (`unwrapped.SOURCES`) |
+| no `<w>`, fails that check for a named source reason | ~119 | 6 | not converted |
+| line without `<w>` in a wrapped document | ~70 | ~59 | not converted |
+| line mixing `<w>` with loose text | ~31 | ~15 | not converted |
+
+(Per-class figures come from the regex inventory; the frozen total comes
+from the census.)
+
+The eight documents added after KBo 31.40 pass `_pilot_unwrapped_regions`
+unchanged, so no conversion rule was widened: the list grew, the rule did
+not. Each was inspected: readings are tokenised from source bytes, and they
+match the upstream line-level `cu` sign for sign, which is used as an oracle
+only, never as a source (e.g. KBo 28.76 2′ `a na D UTU ši` / 𒀀𒈾𒀭𒌓𒅆).
+Recorded source facts, not changed: the CTH 208 letters are Akkadian but
+every `<lb>` declares `lg="Hit"`; KUB 12.37 II 9′ `xx-x-x-x` passes the
+pilot's legibility rule because `xx` is not typed as unknown, so it yields
+placeholder signs only.
+
+The six rejected documents fail closed with: unowned trailing range markers
+(HT 20, KBo 7.20); `<lb>` not directly inside `<P___Standard>` (DAAM 2.2,
+KBo 28.140, EBo 1138); nested `AO:TabSep` (Or. 95_3, the largest single
+document, 60 lines). Each needs its own source research, and the mixed
+classes need the line-level ownership semantics deferred above. The reviewer
+observation that opened this inventory (KBo 13.67 Vs. 13′, KUB 57.68 rev.,
+VBoT 83 rev. 2′, KBo 43.66+ colophon: readings inside `<P___Standard>` next
+to an `AO:LineNrExpl`) is four lines of the third class.

@@ -11,6 +11,28 @@ from __future__ import annotations
 
 from .signs import _TAG, WRAPPERS
 
+# Documents whose transliteration has no <w> wrappers and whose lines are
+# converted from source bytes as inferred lexical groups. Each was inspected on
+# its own source and passes the converter's fail-closed shape check unchanged:
+# no literal <w>, one <lb> directly inside each <P___Standard>, no range marker
+# owned past a line boundary. KBo 31.40 was the first (#160); the other eight
+# were found by the Beta 0.4 source inventory. Six further no-<w> documents
+# (HT 20, KBo 7.20, DAAM 2.2, Or. 95_3, KBo 28.140, EBo 1138) fail that check
+# for a named reason and stay unconverted. Adding a document here is an
+# editorial decision: it needs the same source inspection, not just a passing
+# check. The converter and both independent gates read this one list.
+SOURCES = frozenset({
+    "CTH 170_XML_TLH/KBo 31.40.xml",
+    "CTH 208_XML_TLH/KBo 28.72.xml",
+    "CTH 208_XML_TLH/KBo 28.76.xml",
+    "CTH 208_XML_TLH/KBo 28.78.xml",
+    "CTH 208_XML_TLH/KBo 28.79.xml",
+    "CTH 250_XML_TLH/KUB 12.37.xml",
+    "CTH 275_XML_TLH/DBH 46_2.116.xml",
+    "CTH 275_XML_TLH/KBo 19.88.xml",
+    "CTH 275_XML_TLH/KBo 8.25.xml",
+})
+
 # Source structural elements must never be fed as lexical content.
 STRUCTURAL = frozenset(("w", "lb", "clb", "parsep", "parsep_dbl", "P___Standard"))
 WS = frozenset(b" \t\r\n")
