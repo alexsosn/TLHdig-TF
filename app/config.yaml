@@ -18,9 +18,9 @@ provenanceSpec:
   org: alexsosn
   repo: TLHdig-TF
   relative: /tf
-  version: "0.4.0"
+  version: "0.5.0"
   corpus: TLHdig = Thesaurus Linguarum Hethaeorum digitalis (conversion prototype)
-  doi: 10.5281/zenodo.20328284
+  doi: 10.5281/zenodo.24373727
   # URL construction itself is deliberately handled in app/app.py: stock TF template
   # substitution cannot URL-encode or reject duplicate document identities safely.
   webBase: https://hethport.net/TLHdig
@@ -143,6 +143,10 @@ typeDisplay:
 
   edit:
     label: '{kind} {editor} {date}'
+    hidden: true
+
+  lineexpl:
+    label: "{line_explanation}"
     hidden: true
 
   note:

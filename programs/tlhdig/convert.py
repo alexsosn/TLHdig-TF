@@ -193,12 +193,12 @@ GENERIC = {
     "title": "Thesaurus Linguarum Hethaeorum digitalis",
     "sourceVersion": SOURCE_VERSION,
     "version": TF_VERSION,
-    "sourceDoi": "10.5281/zenodo.20328284",
+    "sourceDoi": "10.5281/zenodo.24373727",
     "sourceLicense": "CC-BY-4.0",
     "license": "CC-BY-4.0",
     "attribution": (
-        "Derived from TLHdig 0.3 (Hethitologie-Portal Mainz), CC-BY-4.0. "
-        "Cite the source dataset, doi:10.5281/zenodo.20328284, not this conversion."
+        "Derived from TLHdig 0.4 (Hethitologie-Portal Mainz), CC-BY-4.0. "
+        "Cite the source dataset, doi:10.5281/zenodo.24373727, not this conversion."
     ),
     "language": "hit",
 }
@@ -221,7 +221,7 @@ _AO = "{http://hethiter.net/ns/AO/1.0}"
 _EDIT_KINDS = {
     "kor", "kor2", "kor1kf", "annot", "uebern", "format", "author", "kolon",
     "val", "trlst", "join", "merge", "aufheb", "aufloes", "korof", "koltaf",
-    "kolfot", "kolfot2", "cth", "creation-date", "AOxml-creation",
+    "kolfot", "kolfot2", "cth", "creation-date", "AOxml-creation", "Colon",
 }
 _EDIT_ATTRS = ("editor", "date", "part", "src", "frgm", "docs", "comment",
                "author", "alt", "neu")
@@ -499,21 +499,17 @@ def _document(cv, root, spans, data, source_path, keep_empty, omap=None, groups=
     text_span = next(
         (sp for sp in spans if sp.tag == "text" and sp.inner_start is not None), None
     )
-    w_all = [sp for sp in spans if sp.tag == "w"]
-    if text_span is not None:
-        w_all = [
-            sp
-            for sp in w_all
-            if text_span.inner_start <= sp.outer_start < text_span.inner_end
-        ]
-    w_spans = []
-    for sp in w_all:
-        if any(
-            o is not sp and o.outer_start <= sp.outer_start and sp.outer_end <= o.outer_end
-            for o in w_all
-        ):
-            continue                      # nested inside another <w>
-        w_spans.append(sp)
+    w_spans = source.outermost_words(spans, text_span)
+    lineexpl_tag = "{http://hethiter.net/ns/AO/1.0}LineNrExpl"
+    lineexpl_nodes = list(text_el.iter(lineexpl_tag))
+    lineexpl_spans = [sp for sp in spans if sp.tag == "AO:LineNrExpl"
+                      and (text_span is None or
+                           text_span.inner_start <= sp.outer_start < text_span.inner_end)]
+    if len(lineexpl_nodes) != len(lineexpl_spans):
+        raise ValueError(f"{rel}: line explanation source-span pairing failed")
+    lineexpl_by_node = {id(el): (i, sp) for i, (el, sp) in
+                        enumerate(zip(lineexpl_nodes, lineexpl_spans), 1)}
+    explanations = []
     w_seen = 0
     unwrapped_lines, owned_paragraphs = _pilot_unwrapped_regions(
         rel, text_el, text_span, spans, data
@@ -571,6 +567,17 @@ def _document(cv, root, spans, data, source_path, keep_empty, omap=None, groups=
                     attrs={}, self_closing=False,
                 )
                 state.word(LE.Element("w"), data, piece, inferred=True)
+        elif tag == lineexpl_tag:
+            order, sp = lineexpl_by_node[id(node)]
+            # ADR-0001 rule 8: an explanation has its own source position, so it gets
+            # its own synthetic empty slot *here*, never a neighbouring real sign.
+            # Borrowing the preceding sign put explanations inside the wrong line and
+            # made T.text() render a sign that is not part of them. The anchor is
+            # not a reading (type=empty, anchor=1, no sym). Markers inside these
+            # elements still go through the ordinary source walk, now positioned at
+            # this anchor rather than at the previous sign.
+            explanations.append((order, _text(node), state._span(sp),
+                                 state._anchor_slot(carry_notes=False)))
         elif tag == "w":
             if any(a.tag == "w" for a in node.iterancestors()):
                 continue                  # covered by the enclosing word's bytes
@@ -595,6 +602,10 @@ def _document(cv, root, spans, data, source_path, keep_empty, omap=None, groups=
             if not any(a in owned_paragraphs for a in node.iterancestors()):
                 state.stray_note(node.attrib)
     state.finish()
+    for order, value, span, slot in explanations:
+        n = cv.node("lineexpl", slots={slot})
+        cv.feature(n, order=order, line_explanation=value, src_span=span)
+        cv.terminate(n)
 
     # Damage ranges become nodes.  The tracker has been accumulating them all along;
     # until now they were simply never emitted, so the dataset had no cluster type.
@@ -861,19 +872,25 @@ class _State:
         # which silently cost 15,434 `line`, 6,802 `colon` and 3,848 `note` nodes.
         self.opened_at: dict = {}
 
-    def _anchor_slot(self):
-        """An empty slot that exists only to keep a contentless structure alive.
+    def _anchor_slot(self, carry_notes: bool = True):
+        """An empty slot that exists only to keep a contentless structure alive, or to
+        give a zero-span textual entity its own source position (ADR-0001).
 
         `anchor=1` and `type="empty"` mark it so it can be excluded from linguistic
         counts and from rendering; it is a real slot for every other purpose, including
         damage-range boundaries, which is why it is registered in `slot_len`.
+
+        `carry_notes=False` leaves notes still waiting for a slot to the next one, so a
+        positional anchor for an editorial label does not capture a note that the
+        source attaches to the following reading.
         """
         a = self.cv.slot()
         self.cv.feature(a, srcxml="", sym="", after="", type="empty", anchor=1)
         self.slots.append(a[1])
         self.slot_len[a[1]] = 1
         self.anchor_slots.add(a[1])
-        self._flush_notes(a[1])
+        if carry_notes:
+            self._flush_notes(a[1])
         if self.line is not None:
             # An anchored line is a line with slots for every purpose that matters:
             # witness edges used to skip slotless lines to dodge a TF crash, so the

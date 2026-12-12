@@ -11,7 +11,7 @@ def test_readme_does_not_present_legacy_load_cost_as_current_040_measurement():
     assert measured, "README should keep any useful historical load-cost evidence explicit"
     for paragraph in measured:
         assert "0.1.0" in paragraph
-        assert "0.4.0" in paragraph
+        assert "0.5.0" in paragraph
         assert "histor" in paragraph.lower()
         assert "not" in paragraph.lower()
 

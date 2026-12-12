@@ -45,7 +45,7 @@ route_cells = dict(zip(
 ))
 web = route_cells["web"]
 context = web.context
-assert context.version == "0.4.0", ("wrong current TF version", context.version)
+assert context.version == "0.5.0", ("wrong current TF version", context.version)
 expected_app = home / "github" / "alexsosn" / "TLHdig-TF" / "app"
 assert Path(context.appPath).resolve() == expected_app.resolve(), (
     "app did not come from isolated clone", context.appPath, str(expected_app)
@@ -223,7 +223,7 @@ def test_browser_root_passage_query_and_css_from_clean_home(tmp_path):
     assert len(markers) == 1, process.stdout[-5000:]
     result = json.loads(markers[0])
     assert result["home"] == str(home.resolve())
-    assert result["tf_version"] == "0.4.0"
+    assert result["tf_version"] == "0.5.0"
     assert result["provenance_loaded"] is False
     assert result["app_path"] == str((clone / "app").resolve())
     assert all(result[key] == 200 for key in (

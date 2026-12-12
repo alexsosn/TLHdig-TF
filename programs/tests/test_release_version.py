@@ -11,8 +11,8 @@ from tlhdig.paths import ROOT
 
 
 def test_current_release_versions():
-    assert SOURCE_VERSION == "0.3"
-    assert TF_VERSION == "0.4.0"
+    assert SOURCE_VERSION == "0.4"
+    assert TF_VERSION == "0.5.0"
 
 
 def test_only_current_generated_artifact_directories_are_active():

@@ -7,7 +7,7 @@ because "make `use()` work" and "make it installable in Agora" are separate task
 | Consumer | Entry point | Needs `app/`? | Needs the dataset committed? |
 |---|---|---|---|
 | Agora marketplace → Context-Fabric MCP | `load_corpus("TLHdig-TF")` | no | **yes** |
-| `cfabric` / `text-fabric` directly | `Fabric(locations="tf/0.4.0")` | no | no (any local path) |
+| `cfabric` / `text-fabric` directly | `Fabric(locations="tf/0.5.0")` | no | no (any local path) |
 | TF app + browser | `use("alexsosn/TLHdig-TF")` | **yes** | yes |
 
 ## How Agora actually loads this repo
@@ -33,18 +33,18 @@ no committed tf/ dataset."*
 
 ## The registry entry
 
-The current Agora registry intentionally leaves `upstream.ref` unset and selects the one
-supported current artifact at `tf/0.4.0`:
+The required registry entry for TF 0.5.0 leaves `upstream.ref` unset and selects the one
+supported current artifact at `tf/0.5.0`:
 
 ```yaml
 - id: TLHdig-TF
   upstream:
     repository: alexsosn/TLHdig-TF
-    tf_path: tf/0.4.0
+    tf_path: tf/0.5.0
   acquisition:
     strategy: repository
     lazy: true
-    notes: Follow the upstream default branch so rebuilt tf/0.4.0 datasets are picked up without introducing a revision pin.
+    notes: Follow the upstream default branch so rebuilt tf/0.5.0 datasets are picked up without introducing a revision pin.
   licenses: {data: CC-BY-4.0, redistribution: permitted}
 ```
 
@@ -63,15 +63,14 @@ dataset answers the question by itself once detached from the repo.
 
 * **Historical load-cost measurement:** the old `tf/0.1.0` Agora measurement observed
   roughly 5 GB of RAM and ~12 minutes for the first load, with ~40 seconds afterwards.
-  Those numbers do **not** describe the current `tf/0.4.0` artifact; it has not yet been
+  Those numbers do **not** describe the current `tf/0.5.0` artifact; it has not yet been
   remeasured under the same setup. `loadAll()` pulls every feature, so a client that only
   needs morphology should load a subset where its API permits that.
-* **`docid` is not unique** — 141 values are shared by more than one document node — so a
+* **`docid` is not unique** — 164 values are shared by more than one document node — so a
   `(docid, collabel, lnno)` section address can be ambiguous. `docgroup` nodes record which
   records claim the same manuscript, but section addressing itself is still ambiguous.
 * **The build remains an integration prototype.** The damage and lexical layers are
-  present and independently checked where applicable; 52 files do not parse, and 74
-  crossing-tag repairs are unreviewed. See [KNOWN-ISSUES.md](../KNOWN-ISSUES.md).
+  present and independently checked where applicable; two files do not parse and one is encrypted; retained boundary repairs still need specialist review. See [KNOWN-ISSUES.md](../KNOWN-ISSUES.md).
 * **cfabric caches in `.cfm/`**, not `.tf/`, next to the dataset. Neither is committed.
 
 ## `get_text_formats()` returned nothing, and why that mattered

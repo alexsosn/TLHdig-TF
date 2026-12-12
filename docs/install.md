@@ -4,7 +4,7 @@ This is the single canonical installation page. Everything else in this reposito
 here rather than repeating install commands, so there is only one place to keep correct.
 
 TLHdig-TF is pre-alpha. `main` carries one supported current generated artifact,
-`tf/0.4.0`. Its bytes and schema may change as correctness work lands, and historical
+`tf/0.5.0`. Its bytes and schema may change as correctness work lands, and historical
 generated snapshots are not a compatibility promise. Read
 [`../KNOWN-ISSUES.md`](../KNOWN-ISSUES.md) before drawing conclusions from the data.
 
@@ -33,12 +33,12 @@ need — `loadAll()` is convenient but expensive:
 ```python
 from tf.fabric import Fabric
 
-TF = Fabric(locations="tf/0.4.0")
+TF = Fabric(locations="tf/0.5.0")
 api = TF.load("sym after trans lemma gloss morph pos cu_sign cu_aligned")
 F, L, S, T = api.F, api.L, api.S, api.T
 ```
 
-The clone is roughly 400 MB for `tf/0.4.0` plus the pinned source corpus.
+The clone includes the current TF artifact and the pinned source corpus; Git history may increase transfer size.
 
 ## B — Text-Fabric acquisition
 
@@ -81,7 +81,7 @@ resolution rules.
 
 A [fresh-user online E2E run on 18 November
 2026](https://github.com/alexsosn/TLHdig-TF/actions/runs/44378687539)
-verified this exact published release without any pre-existing clone or cache:
+verified the earlier TF 0.4.0 release without any pre-existing clone or cache:
 the downloaded files matched `BUILD-MANIFEST.json`, the original-source
 KBo 31.40 and KBo 41.49+ readings were present, and a real `tf` CLI
 browser served passage/search requests. On that Ubuntu runner, acquisition
@@ -92,18 +92,18 @@ hardware-minimum guarantees. Prefer the selective local `Fabric` route on
 lower-memory machines, and see [browser guidance](browser.md).
 
 **Speed depends on whether a release asset is published.** Text-Fabric fetches a release
-asset named `tf-0.4.0.zip` as a single ~127 MB download. Without one it walks the GitHub
+asset named `tf-0.5.0.zip` as a single download. The earlier 0.4.0 ZIP was ~127 MB. Without one it walks the GitHub
 contents API file by file, which for this ~400 MB dataset is slow enough to be impractical
 — a measured attempt reached 30 of 140 files in about ten minutes. If the current release
 is not carrying its asset, use path A instead. Maintainers: publish the asset with
 `python programs/publish_release.py --publish` (see [RELEASE.md](RELEASE.md)).
 
-The dataset lands in `~/text-fabric-data/github/alexsosn/TLHdig-TF/tf/0.4.0/`. When it
+The dataset lands in `~/text-fabric-data/github/alexsosn/TLHdig-TF/tf/0.5.0/`. When it
 arrives via the release asset it includes `BUILD-MANIFEST.json`, so you can check the
 bytes you received against it:
 
 ```bash
-python programs/verify_dataset.py ~/text-fabric-data/github/alexsosn/TLHdig-TF/tf/0.4.0
+python programs/verify_dataset.py ~/text-fabric-data/github/alexsosn/TLHdig-TF/tf/0.5.0
 ```
 
 That compares every main-module file to the manifest's per-file hashes. It is narrower
@@ -148,9 +148,8 @@ The corpus is registered in the Agora resource registry as `TLHdig-TF`:
 load_corpus("TLHdig-TF")
 ```
 
-Agora does a sparse git checkout of the registry's `tf_path` from the upstream default
-branch. It does not use GitHub releases and does not need `app/`, so it always follows
-the current artifact. See [AGORA-INTEGRATION.md](AGORA-INTEGRATION.md) for the registry
+Agora requires its registry entry to be updated to `tf/0.5.0` for this release. It does a sparse git checkout of the registry's `tf_path` from the upstream default
+branch. It does not use GitHub releases and does not need `app/`, so it follows the artifact at that configured path. See [AGORA-INTEGRATION.md](AGORA-INTEGRATION.md) for the registry
 entry and the loader contract.
 
 ## Verifying what you got
@@ -162,7 +161,7 @@ python programs/check_build_manifest.py
 ```
 
 That recomputes input, executable/config and generated-output identities against
-`tf/0.4.0/BUILD-MANIFEST.json`. See [RELEASE.md](RELEASE.md) for what the manifest
+`tf/0.5.0/BUILD-MANIFEST.json`. See [RELEASE.md](RELEASE.md) for what the manifest
 asserts and what it deliberately does not.
 
 Within a Python session, the loaded version is on the dataset itself:
