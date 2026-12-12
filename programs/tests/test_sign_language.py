@@ -367,6 +367,24 @@ def test_source_anchor_accounting_is_independent_of_graph_slots():
     assert checker.source_anchor_count([("sign",1)], False) == 0
 
 
+def test_line_explanations_own_one_positional_anchor_each():
+    """ADR-0001: every `AO:LineNrExpl` owns one empty slot where the source puts it.
+    That slot also keeps an otherwise empty line or colon alive, so it can replace a
+    structural anchor rather than add to it -- exactly as the converter's slot count."""
+    checker = _checker_module()
+    # Line I holds only an explanation: its own slot keeps the line alive.
+    assert checker.source_anchor_count(
+        [("line", "I"), ("lineexpl", None), ("line", "I"), ("sign", 1)], False) == 1
+    # After a reading it is simply one more anchor.
+    assert checker.source_anchor_count(
+        [("line", "I"), ("sign", 1), ("lineexpl", None)], False) == 1
+    # Before the first line it does not keep that line alive: an empty first line
+    # still needs its own anchor.
+    assert checker.source_anchor_count(
+        [("lineexpl", None), ("line", "I"), ("line", "I"), ("sign", 1)], False) == 2
+    # A document whose only slot is an explanation needs no extra forced anchor.
+    assert checker.source_anchor_count([("lineexpl", None)], True) == 1
+
 def test_beta04_source_language_census_cannot_hide_anchor_or_sign_drift():
     from collections import Counter
     checker = _checker_module()

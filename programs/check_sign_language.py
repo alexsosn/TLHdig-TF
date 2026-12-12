@@ -170,6 +170,11 @@ def source_anchor_count(events, force_first):
         elif kind == "colon":
             close("colon")
             active["colon"] = seen
+        elif kind == "lineexpl":
+            # ADR-0001: an explanation owns one empty slot at its source position,
+            # which also keeps an otherwise empty line or colon alive.
+            seen += 1
+            anchors += 1
         else:
             raise ValueError(f"unknown source anchor event {kind}")
     if force_first and not seen:
@@ -354,6 +359,9 @@ def _source_documents() -> tuple[dict[str, list[SourceRow]], Counter, Counter, l
             if tag == "clb":
                 anchor_events.append(("colon", None))
                 colon_raw = node.get("lg") if "lg" in node.attrib else None
+                continue
+            if tag == "LineNrExpl":
+                anchor_events.append(("lineexpl", None))
                 continue
             if tag != "w" or id(node) not in span_for:
                 continue
