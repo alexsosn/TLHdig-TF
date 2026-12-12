@@ -162,20 +162,27 @@ python programs/publish_release.py --publish
 
 ### Order of operations across the merge
 
-The last command cannot run on the branch: `publish_release.py` refuses any commit that
-is not on the default branch. A version bump also deletes `tf/<old>` from that branch,
-which both clean `use("alexsosn/TLHdig-TF")` users and Agora read directly. So merging
-opens a window that can only be kept short, not avoided:
+`publish_release.py` refuses any commit that is not on the default branch, so it cannot
+run on the version-bump branch. It does not need to be run by hand afterwards either:
+`.github/workflows/publish-current.yml` runs it with `--publish` on every push to `main`
+that touches `tf/**` or `app/**`, after checking that it is on the exact latest `main` and
+that `check_build_manifest.py` passes. A version bump also deletes `tf/<old>` from the
+default branch, which clean `use("alexsosn/TLHdig-TF")` users and Agora both read. So
+merging opens a window that can only be kept short, not avoided:
 
-1. **Before merging**, pin the Agora entry to the current release tag
-   (`upstream.ref: <old tag>`, keeping `tf_path: tf/<old>`), so its sparse checkout still
-   finds the old tree after the default branch drops it. See
-   [AGORA-INTEGRATION.md](AGORA-INTEGRATION.md): an explicit ref is supported acquisition
-   policy.
-2. Merge. Until step 3, `check_distribution.py` fails on the default branch, because the
-   latest release still declares the old version, and clean users still receive it.
-3. Immediately, from the updated default branch: `python programs/publish_release.py`
-   (dry run, then `--publish`). It tags `tlhdig-<source>_tf-<new>`, uploads the asset,
+1. **Before merging**, pin the Agora entry to the commit the current release points at
+   (`upstream.ref: <full SHA of the old release's commit>`, keeping `tf_path: tf/<old>`),
+   so its sparse checkout still finds the old tree after the default branch drops it. Use
+   the SHA rather than the tag name: an explicit ref is supported acquisition policy (see
+   [AGORA-INTEGRATION.md](AGORA-INTEGRATION.md)), but a tag as `ref` is not verified here.
+2. Merge. The merge push starts the `Publish current TF download` run. Until it finishes,
+   `check_distribution.py` fails on the default branch (the latest release still declares
+   the old version) and clean users still receive the old artifact.
+3. **Watch that run; do not start a second publish beside it.** Both would delete and
+   recreate the same release, and the workflow's concurrency group cannot see a manual
+   run. Only if the workflow run fails, fix the cause and re-run it (or run
+   `python programs/publish_release.py --publish` from the updated default branch once
+   nothing else is publishing). It tags `tlhdig-<source>_tf-<new>`, uploads the asset,
    verifies the hosted digest and re-runs the distribution gate in `release` mode.
 4. Re-run CI on the default branch and check a downloaded copy with
    `programs/verify_dataset.py`.

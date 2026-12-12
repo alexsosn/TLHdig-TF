@@ -41,7 +41,7 @@ There are 998 incomplete source analysis records after attested normalization
 and 47 dangling first selectors. Preserve their raw values and uncertainty;
 do not infer an unattested selection. Run `python programs/check_morph.py` locally for per-record diagnostics (generated TSV is not committed).
 Effective `sign.lang` is a source-faithful label, not a validated language classification: 2,264 signs carry nine noncanonical source values (including `ign`, `Lin` and escaped markup). See [#177](https://github.com/alexsosn/TLHdig-TF/issues/177) before aggregating language statistics. No speculative alias mapping is applied.
-New `lineexpl` nodes are editorial labels, not readings or footnotes. Each sits on its own empty anchor slot (`anchor=1`) at its source position. Like the corpus's other technical anchors, those slots are included in the `sign` slot count above: exclude `anchor=1` slots when counting signs actually read.
+New `lineexpl` nodes are editorial labels, not readings or footnotes. Each sits on its own empty anchor slot (`anchor=1`) at its source position. Like the corpus's other technical anchors, those slots are included in the `sign` slot count above, and an anchor inside damage carries `missing=1` and counts toward the cluster's `width`: three marker-only explanations in KUB 50.123 form lacunae whose only slot is the anchor. Exclude `anchor=1` slots when counting signs read or damaged.
 Some header data remain explicitly unpreserved (see [tag inventory](reports/tags.md)).
 Raw-only element declarations do not guarantee that markup outside words survives
 in sign-level provenance. Use immutable source XML for exact evidence.
