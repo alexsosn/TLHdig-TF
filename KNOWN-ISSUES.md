@@ -7,9 +7,9 @@ Do not use as the sole basis for research conclusions. Generated reports are aut
 
 - 24,131 source XML files; 24,128 converted documents;
 - 3 exclusions (2 malformed XML, 1 encrypted);
-- 8,435,269 TF nodes in total;
+- 8,435,280 TF nodes in total;
 - 667,772 editorial clusters and 16,249 lex nodes;
-- 3,068,784 of 3,451,459 signs carrying `cu_sign` (88.9%).
+- 3,068,784 of 3,451,470 signs carrying `cu_sign` (88.9%).
 
 See [census](reports/census.md), [structure](reports/structure.md) and
 [alignment](reports/alignment.md).
@@ -48,7 +48,7 @@ in sign-level provenance. Use immutable source XML for exact evidence.
 
 ## Cuneiform alignment and PUA
 
-**3,068,784 / 3,451,459 signs (88.9%)** have `cu_sign`.
+**3,068,784 / 3,451,470 signs (88.9%)** have `cu_sign`.
 **43,950 of the 413,076 lines** with cuneiform are unaligned.
 Consult [alignment](reports/alignment.md) and [external sign references](reports/signrefs.md)
 for precision and mechanism caveats. Missing `cu_sign` does not mean no tablet sign.

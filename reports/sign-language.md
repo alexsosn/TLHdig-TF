@@ -9,7 +9,7 @@ TF version: `0.5.0`
 - recovered pre-line source signs: **16**
 - signs with effective source language: **3,430,348**
 - genuinely absent: **151**
-- synthetic anchors: **20,960** (language-free required)
+- synthetic anchors: **20,971** (language-free required)
 - source-attested unwrapped signs: **106** on 10 lines
 
 ## Winning source level

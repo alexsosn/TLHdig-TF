@@ -18,7 +18,7 @@ Mechanisms actually run, which the level alone cannot say:
 - `compound`: 42,934 lines
 - `damage compound`: 19,264 lines
 
-- signs carrying `cu_sign`: **3,068,784** of 3,451,459 (88.9%)
+- signs carrying `cu_sign`: **3,068,784** of 3,451,470 (88.9%)
 
 Level 1 is checked against a table learned from level-1 lines, so that column
 is the same evidence twice and is reported, not enforced; its independent

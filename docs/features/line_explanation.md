@@ -9,7 +9,7 @@
 
 ## Description
 
-editorial line-number explanation text (AO:LineNrExpl); not a transliterated reading or footnote; empty marker-only elements remain nodes; slot is adjacent, src_span records source ownership
+editorial line-number explanation text (AO:LineNrExpl); not a transliterated reading or footnote; empty marker-only elements remain nodes; each sits on its own empty anchor slot (type=empty, anchor=1) at its source position, never on a reading; src_span records the source element
 
 ## Release metadata
 
