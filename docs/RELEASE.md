@@ -160,6 +160,29 @@ bash programs/publish_dataset.sh
 python programs/publish_release.py --publish
 ```
 
+### Order of operations across the merge
+
+The last command cannot run on the branch: `publish_release.py` refuses any commit that
+is not on the default branch. A version bump also deletes `tf/<old>` from that branch,
+which both clean `use("alexsosn/TLHdig-TF")` users and Agora read directly. So merging
+opens a window that can only be kept short, not avoided:
+
+1. **Before merging**, pin the Agora entry to the current release tag
+   (`upstream.ref: <old tag>`, keeping `tf_path: tf/<old>`), so its sparse checkout still
+   finds the old tree after the default branch drops it. See
+   [AGORA-INTEGRATION.md](AGORA-INTEGRATION.md): an explicit ref is supported acquisition
+   policy.
+2. Merge. Until step 3, `check_distribution.py` fails on the default branch, because the
+   latest release still declares the old version, and clean users still receive it.
+3. Immediately, from the updated default branch: `python programs/publish_release.py`
+   (dry run, then `--publish`). It tags `tlhdig-<source>_tf-<new>`, uploads the asset,
+   verifies the hosted digest and re-runs the distribution gate in `release` mode.
+4. Re-run CI on the default branch and check a downloaded copy with
+   `programs/verify_dataset.py`.
+5. Move the Agora entry to `tf_path: tf/<new>` and remove the temporary `upstream.ref`.
+
+The previous release stays as an ordinary, non-latest release.
+
 ## Historical release-certification documents
 
 Older research/plan documents may describe `BUILD-COMPLETE`, `RELEASE-CERTIFICATION.json`, `release-v3`/`release-v4`/`release-v5`, or predecessor-delta certification. Those files document earlier development decisions; they are not the active pre-alpha build contract.
