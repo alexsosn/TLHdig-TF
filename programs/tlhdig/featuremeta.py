@@ -95,7 +95,7 @@ DESCRIPTIONS = {
     "alt": "previous CTH number (cth/@alt)",
     "neu": "new CTH number (cth/@neu)",
     "order": "position of an editorial event within meta, or 1-based line explanation order within its source document",
-    "line_explanation": "editorial line-number explanation text (AO:LineNrExpl); not a transliterated reading or footnote; empty marker-only elements remain nodes; slot is adjacent, src_span records source ownership",
+    "line_explanation": "editorial line-number explanation text (AO:LineNrExpl); not a transliterated reading or footnote; empty marker-only elements remain nodes; each sits on its own empty anchor slot (type=empty, anchor=1) at its source position, never on a reading; src_span records the source element",
     "docid": "document identifier, from <docID>, whitespace-stripped. NOT unique: 141 values are shared by more than one document node, so a (docid, ...) section address can be ambiguous. `docgroup` nodes group the records that share one, but section addressing itself is still ambiguous.",
     "docid_raw": "same value as `docid` today: the converter strips both. Kept as a distinct feature so a future build can carry the unstripped element without a schema change.",
     "cth": "CTH catalogue number parsed from the top-level source directory",

@@ -14,7 +14,7 @@ not be edited for consumer tooling.
 Usage::
 
     python programs/verify_dataset.py                     # the repo's current artifact
-    python programs/verify_dataset.py ~/text-fabric-data/github/alexsosn/TLHdig-TF/tf/0.4.0
+    python programs/verify_dataset.py ~/text-fabric-data/github/alexsosn/TLHdig-TF/tf/0.5.0
 """
 from __future__ import annotations
 

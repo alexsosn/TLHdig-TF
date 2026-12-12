@@ -569,10 +569,15 @@ def _document(cv, root, spans, data, source_path, keep_empty, omap=None, groups=
                 state.word(LE.Element("w"), data, piece, inferred=True)
         elif tag == lineexpl_tag:
             order, sp = lineexpl_by_node[id(node)]
-            # Keep editorial labels separate from linguistic slots. Markers
-            # inside these elements still go through the ordinary source walk.
+            # ADR-0001 rule 8: an explanation has its own source position, so it gets
+            # its own synthetic empty slot *here*, never a neighbouring real sign.
+            # Borrowing the preceding sign put explanations inside the wrong line and
+            # made T.text() render a sign that is not part of them. The anchor is
+            # not a reading (type=empty, anchor=1, no sym). Markers inside these
+            # elements still go through the ordinary source walk, now positioned at
+            # this anchor rather than at the previous sign.
             explanations.append((order, _text(node), state._span(sp),
-                                 state.slots[-1] if state.slots else None))
+                                 state._anchor_slot(carry_notes=False)))
         elif tag == "w":
             if any(a.tag == "w" for a in node.iterancestors()):
                 continue                  # covered by the enclosing word's bytes
@@ -597,10 +602,7 @@ def _document(cv, root, spans, data, source_path, keep_empty, omap=None, groups=
             if not any(a in owned_paragraphs for a in node.iterancestors()):
                 state.stray_note(node.attrib)
     state.finish()
-    for order, value, span, preceding in explanations:
-        slot = preceding if preceding is not None else (state.slots[0] if state.slots else None)
-        if slot is None:
-            raise ValueError(f"{rel}: no slot to preserve line explanation")
+    for order, value, span, slot in explanations:
         n = cv.node("lineexpl", slots={slot})
         cv.feature(n, order=order, line_explanation=value, src_span=span)
         cv.terminate(n)
@@ -870,19 +872,25 @@ class _State:
         # which silently cost 15,434 `line`, 6,802 `colon` and 3,848 `note` nodes.
         self.opened_at: dict = {}
 
-    def _anchor_slot(self):
-        """An empty slot that exists only to keep a contentless structure alive.
+    def _anchor_slot(self, carry_notes: bool = True):
+        """An empty slot that exists only to keep a contentless structure alive, or to
+        give a zero-span textual entity its own source position (ADR-0001).
 
         `anchor=1` and `type="empty"` mark it so it can be excluded from linguistic
         counts and from rendering; it is a real slot for every other purpose, including
         damage-range boundaries, which is why it is registered in `slot_len`.
+
+        `carry_notes=False` leaves notes still waiting for a slot to the next one, so a
+        positional anchor for an editorial label does not capture a note that the
+        source attaches to the following reading.
         """
         a = self.cv.slot()
         self.cv.feature(a, srcxml="", sym="", after="", type="empty", anchor=1)
         self.slots.append(a[1])
         self.slot_len[a[1]] = 1
         self.anchor_slots.add(a[1])
-        self._flush_notes(a[1])
+        if carry_notes:
+            self._flush_notes(a[1])
         if self.line is not None:
             # An anchored line is a line with slots for every purpose that matters:
             # witness edges used to skip slotless lines to dodge a TF crash, so the

@@ -1,4 +1,5 @@
-# Beta 0.4 candidate: unresolved malformed XML; source bytes retained.
+# Beta 0.4: documents excluded from conversion (malformed XML or encrypted);
+# their source bytes stay in corpus/TLHdig-0.4 and are named in KNOWN-ISSUES.md.
 CTH 538_XML_HDivT/KBo 36.44.xml	unparseable
 CTH 580_XML_HDivT/KBo 41.208+.xml	unparseable
 CTH 813_XML_TLH/KUB 37.25.xml	encrypted

@@ -67,3 +67,51 @@ def test_real_beta04_line_explanation_nodes_and_markers(tmp_path):
         expected = ["".join(el.itertext()) for el in etree.fromstring(raw).xpath("//*[local-name()='LineNrExpl']")]
         nodes = sorted(api.L.d(doc,otype="lineexpl"),key=api.F.order.v)
         assert [api.F.line_explanation.v(n) or "" for n in nodes] == expected
+
+
+def test_line_explanations_get_their_own_empty_slot_in_source_order(tmp_path):
+    """ADR-0001 rule 8: an `AO:LineNrExpl` has its own source position, so it gets a
+    synthetic empty slot *there*. Borrowing the preceding real sign put explanations
+    inside the wrong line (`line` contains `lineexpl`, `L.u`) and made `T.text` show
+    a sign that is not part of the explanation."""
+    root = tmp_path / "corpus" / "CTH 999_XML_TLH"
+    root.mkdir(parents=True)
+    raw = b'''<AOxml xmlns:AO="http://hethiter.net/ns/AO/1.0">
+<AOHeader><docID>slots</docID></AOHeader>
+<body><div1><text xml:lang="Hit"><AO:Manuscripts><AO:TxtPubl>slots</AO:TxtPubl></AO:Manuscripts>
+<lb lnr="Vs. 1" cu="&#x12000;"/><w>a</w>
+<lb lnr="Vs. 2" cu="&#x12001;&#x12002;"/><AO:LineNrExpl>Vs. 4</AO:LineNrExpl><w>b</w><AO:LineNrExpl>m</AO:LineNrExpl><w>c</w>
+</text></div1></body></AOxml>'''
+    (root / "slots.xml").write_bytes(raw)
+    api = convert.build(root.parent, tmp_path / "tf")
+    assert api
+    F, L, T = api.F, api.L, api.T
+    anchor = getattr(F, "anchor", None)
+
+    def is_anchor(slot):
+        return bool(anchor and anchor.v(slot))
+
+    real = {F.sym.v(s): s for s in F.otype.s("sign") if not is_anchor(s)}
+    assert sorted(real) == ["a", "b", "c"], "explanations must not become readings"
+    lines = {F.lnr.v(n): n for n in F.otype.s("line")}
+    nodes = sorted(F.otype.s("lineexpl"), key=F.order.v)
+    assert [F.line_explanation.v(n) for n in nodes] == ["Vs. 4", "m"]
+
+    own = []
+    for node in nodes:
+        slots = L.d(node, otype="sign")
+        assert len(slots) == 1, "one positional anchor per explanation"
+        (slot,) = slots
+        assert slot not in real.values(), "borrowed a neighbouring real sign"
+        assert is_anchor(slot) and F.type.v(slot) == "empty"
+        assert not F.sym.v(slot), "an empty anchor must not carry visible content"
+        assert T.text(node) == "", "an explanation must not render a sign"
+        own.append(slot)
+
+    first, second = own
+    # Source order: Vs. 1 a | Vs. 2 <expl Vs. 4> b <expl m> c
+    assert real["a"] < first < real["b"] < second < real["c"]
+    # Both explanations sit in line Vs. 2, where the source puts them -- the first
+    # one previously landed in Vs. 1 by borrowing `a`.
+    for node in nodes:
+        assert L.u(node, otype="line") == (lines["Vs. 2"],)

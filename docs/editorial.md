@@ -1,6 +1,6 @@
 # Editorial markup
 
-Beta 0.4 adds `lineexpl` nodes for editorial line-number explanations. Query `line_explanation` and `order`; the optional provenance interval locates the original element. Slot containment is only an adjacent anchor, not a claim that the explanation belongs to that word. Uppercase `Colon` history events retain their original case, editor and date. and damage
+Beta 0.4 adds `lineexpl` nodes for editorial line-number explanations. Query `line_explanation` and `order`; the optional provenance interval locates the original element. Each node sits on its own empty anchor slot at its source position, never on a neighbouring reading, so `line` containment follows the source and the node renders no text. Uppercase `Colon` history events retain their original case, editor and date. and damage
 
 TLHdig source markup records damage, restoration and other editorial interventions. TLHdig-TF models the affected extents so these states can be queried independently from the surface transliteration.
 

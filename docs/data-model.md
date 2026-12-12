@@ -26,7 +26,7 @@ Analytical nodes should be queried as annotations over the textual graph. Their 
 
 `cluster` nodes represent source editorial/damage spans such as deletion, lacuna, restoration and related constructs. `note` and `edit` nodes preserve other source annotations and editorial-history events where the current model supports them.
 
-`lineexpl` nodes preserve source `AO:LineNrExpl` text and source order separately from readings and footnotes. Their adjacent slot is an anchor, not proof of line ownership; optional `src_span` points into the source.
+`lineexpl` nodes preserve source `AO:LineNrExpl` text and source order separately from readings and footnotes. Each sits on its own synthetic empty slot (`type=empty`, `anchor=1`, no `sym`) at its source position, per [ADR-0001](architecture/ADR-0001-empty-slots-not-sidecars.md): `line` containment follows the source, `T.text()` renders nothing for it, and it never borrows a neighbouring reading. Optional `src_span` points into the source.
 
 See [Editorial markup](editorial.md) for interpretation rules.
 
