@@ -5,12 +5,13 @@ TF version: `0.5.0`
 ## Frozen population
 
 - source documents: **24,128**
-- source / non-anchor signs: **3,430,499**
+- source / non-anchor signs: **3,431,272**
 - recovered pre-line source signs: **16**
-- signs with effective source language: **3,430,348**
+- signs with effective source language: **3,431,121**
 - genuinely absent: **151**
-- synthetic anchors: **20,971** (language-free required)
-- source-attested unwrapped signs: **106** on 10 lines
+- synthetic anchors: **20,856** (language-free required)
+- source-attested unwrapped signs: **879** on 125 lines
+- not converted: **221** lines in 75 documents still have readable text outside every `<w>` (#158; see KNOWN-ISSUES)
 
 ## Winning source level
 
@@ -18,7 +19,7 @@ TF version: `0.5.0`
 | --- | ---: |
 | word | 40,485 |
 | colon | 68,481 |
-| line | 3,321,148 |
+| line | 3,321,921 |
 | text | 234 |
 | absent | 151 |
 
@@ -26,7 +27,7 @@ TF version: `0.5.0`
 
 | level | raw value | signs |
 | --- | --- | ---: |
-| line | `Hit` | 2,983,159 |
+| line | `Hit` | 2,983,932 |
 | line | `Akk` | 149,436 |
 | line | `Hur` | 106,829 |
 | colon | `Hit` | 50,545 |
