@@ -104,7 +104,7 @@ enough to be unusable. The release exists so that `use("alexsosn/TLHdig-TF")` an
 Publish from a commit that is already on the default branch:
 
 ```bash
-python programs/publish_release.py            # dry run: shows tag, asset, sizes
+python programs/publish_release.py            # dry run: tag, asset, sizes, notes
 python programs/publish_release.py --publish   # create or replace the release
 ```
 
