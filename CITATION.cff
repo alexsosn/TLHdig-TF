@@ -8,6 +8,7 @@ version: "0.4.0"
 authors:
   - family-names: Sosnovshchenko
     given-names: Oleksandr
+    orcid: "https://orcid.org/0009-0004-3846-8829"
 repository-code: "https://github.com/alexsosn/TLHdig-TF"
 license: MIT
 license-url: "https://github.com/alexsosn/TLHdig-TF/blob/main/LICENSE"
@@ -24,7 +25,7 @@ keywords:
   - Assyriology
   - digital philology
 references:
-  - type: dataset
+  - type: data
     title: "Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.3"
     doi: 10.5281/zenodo.20328284
     year: 2026
