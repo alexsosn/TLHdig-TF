@@ -1,8 +1,8 @@
 # Building and validating the current TLHdig-TF artifact
 
-TLHdig-TF is currently pre-alpha. `main` carries one supported current generated corpus; generated pre-1.0 snapshots are not a compatibility contract. Git history and intentionally cut GitHub tags/releases preserve development history when needed.
+`main` carries one supported current generated corpus; generated pre-1.0 snapshots are not a compatibility contract. Git history and intentionally cut GitHub tags/releases preserve development history when needed.
 
-The current artifact is `tf/<TF_VERSION>` with the optional provenance module at `tf-provenance/<TF_VERSION>`. At present `TF_VERSION` is `0.5.0`. During pre-alpha, the contents of that directory may be replaced when the converter or schema changes.
+The current artifact is `tf/<TF_VERSION>` with the optional provenance module at `tf-provenance/<TF_VERSION>`. At present `TF_VERSION` is `0.5.0`. The contents of that directory may be replaced when the converter or schema changes.
 
 ## Normal build sequence
 
@@ -90,7 +90,7 @@ The generated corpus must be reproducible from pinned source identity + converte
 
 `.github/workflows/ci.yml` runs the fast/unit/integration checks against the committed current artifact and verifies its build manifest. `.github/workflows/dataset.yml` is the hosted clean rebuild path and runs the complete current validator after conversion.
 
-There is no write-enabled certification workflow during pre-alpha. Validation does not commit evidence back into the branch.
+There is no write-enabled certification workflow. Validation does not commit evidence back into the branch.
 
 ## Publishing a downloadable release
 
@@ -192,6 +192,6 @@ The previous release stays as an ordinary, non-latest release.
 
 ## Historical release-certification documents
 
-Older research/plan documents may describe `BUILD-COMPLETE`, `RELEASE-CERTIFICATION.json`, `release-v3`/`release-v4`/`release-v5`, or predecessor-delta certification. Those files document earlier development decisions; they are not the active pre-alpha build contract.
+Older research/plan documents may describe `BUILD-COMPLETE`, `RELEASE-CERTIFICATION.json`, `release-v3`/`release-v4`/`release-v5`, or predecessor-delta certification. Those files document earlier development decisions; they are not the active build contract.
 
-The historical certification stack was retired when the project adopted the one-current-artifact policy in issues #115/#116. If TLHdig-TF later enters a compatibility-bearing stable release phase, publication/version-retention guarantees can be designed around actual users and citation requirements rather than inherited from the pre-alpha machinery.
+The historical certification stack was retired when the project adopted the one-current-artifact policy in issues #115/#116. If TLHdig-TF later enters a compatibility-bearing stable release phase, publication/version-retention guarantees can be designed around actual users and citation requirements rather than inherited from earlier workflows.

@@ -1,7 +1,6 @@
 # Known issues in `tf/0.5.0`
 
-Current pre-alpha integration prototype, based on TLHdig Beta 0.4 (DOI 10.5281/zenodo.24373727).
-Do not use as the sole basis for research conclusions. Generated reports are authoritative.
+Source dataset: [TLHdig Beta 0.4](https://doi.org/10.5281/zenodo.24373727).
 
 ## Current artifact
 

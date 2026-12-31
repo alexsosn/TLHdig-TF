@@ -1,7 +1,7 @@
 # Reading and querying in the Text-Fabric browser
 
 TLHdig-TF includes a **local** Text-Fabric browser for reading individual lines,
-inspecting morphology and querying the current pre-alpha graph. It is not an
+inspecting morphology and querying the current graph. It is not an
 online hosted edition and does not replace the [original TLHdig](https://hethport.net/TLHdig/)
 for manuscript consultation.
 
@@ -26,7 +26,7 @@ tf alexsosn/TLHdig-TF:clone --checkout=clone
 The `:clone` app selector and `--checkout=clone` data selector are separate.
 Both must point to the same checkout. The source/data files come from your
 clone; the browser runs locally. On a previously cloned checkout, update the
-repository before launching to get the current moving pre-alpha artifact.
+repository before launching to get the latest dataset.
 
 The smoke uses the pinned Text-Fabric `tf.browser.web.setup()` and actual
 Flask routes with a fresh isolated HOME, rather than a mock web server.
@@ -145,7 +145,7 @@ morphology query (1,108 matches), and stylesheet requests. JavaScript-driven
 clicks in a graphical browser remain outside these HTTP smoke tests.
 
 **Updating an existing installation:** Text-Fabric 13.1 may keep the old
-app code when a pre-alpha release is replaced under the same tag.
+app code when a release is replaced under the same tag.
 If new word-owned candidate rows are missing on an older installation,
 refresh only the app (`tf alexsosn/TLHdig-TF:hot -noweb`), without forcing
 a ~400 MB source-data download. See the
@@ -176,5 +176,5 @@ offsets or detailed repair provenance should use the separate
 [provenance instructions](provenance.md).
 
 For reproducibility, record the source/TF version, selected query features,
-and any filters on damage and cuneiform alignment. The current pre-alpha
+and any filters on damage and cuneiform alignment. The current
 `tf/0.5.0` tree can be rebuilt and replaced without a schema-version bump.

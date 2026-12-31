@@ -21,16 +21,10 @@ project**.
 
 ## Status
 
-**Current TF version: `0.5.0` — integration prototype. Do not use it as the sole basis for
-research conclusions yet.**
+**Current TF version: `0.5.0`**, based on TLHdig Beta 0.4.
+[Download the release](https://github.com/alexsosn/TLHdig-TF/releases/tag/tlhdig-0.4_tf-0.5.0)
 
-The generated dataset is committed in [`tf/0.5.0/`](tf/0.5.0), the Text-Fabric app
-configuration is in [`app/`](app/), and the main build invariants are checked against the
-shipped artefact rather than only against converter internals. During pre-alpha this is the
-one supported current generated artifact; its contents may be replaced as the converter
-and schema evolve, without retaining every earlier generated snapshot on `main`.
-
-What is already in the build:
+### Corpus contents
 
 - the full sign/word/line/document hierarchy plus analytical layers including `analysis`,
   `cluster`, `lex`, `fragment`, `joinstmt`, `note`, `edit`, `lineexpl` and `docgroup`;
@@ -49,7 +43,7 @@ Important remaining limitations:
 - `docid` is not globally unique: 164 values occur on more than one document node;
 - some spans affected by boundary-moving repairs are explicitly excluded from strict
   byte-for-byte Contract A verification; see [`reports/contract_a_graph.md`](reports/contract_a_graph.md);
-- sign-level cuneiform is incomplete and alignment confidence differs by mechanism — use
+- sign-level cuneiform is incomplete, and alignment confidence differs by mechanism — use
   [`reports/alignment.md`](reports/alignment.md), not coverage alone, when filtering it.
 
 The complete, maintained list is in **[KNOWN-ISSUES.md](KNOWN-ISSUES.md)**. Generated
@@ -307,9 +301,8 @@ current reports include:
 - [`reports/structure.md`](reports/structure.md) and [`reports/tags.md`](reports/tags.md) —
   structural and source-tag checks.
 
-For the current pre-alpha artifact, `programs/validate_current.py` is the complete
-validation entry point. It runs the substantive corpus/app gates against one unchanged
-artifact and writes `tf/0.5.0/BUILD-MANIFEST.json` only after they all pass. The independent
+`programs/validate_current.py` checks the corpus and app against the same build.
+It writes `tf/0.5.0/BUILD-MANIFEST.json` only after all checks pass. The independent
 `programs/check_build_manifest.py` command recomputes current input, executable/config, and
 main/provenance output identities and rejects drift. The build → validate → stage sequence
 is documented in **[docs/RELEASE.md](docs/RELEASE.md)**.
@@ -342,8 +335,7 @@ build.
   AOxml, morphology, line references, markup and malformed-source cases.
 - **[TF conversion plan](docs/TF-CONVERSION-PLAN.md)** — ontology, features, edges,
   conversion pipeline and validation strategy.
-- **[Current build validation](docs/RELEASE.md)** — current pre-alpha build, manifest,
-  validation and staging sequence.
+- **[Current build validation](docs/RELEASE.md)** — build steps, manifest checks and staging.
 - **[Cuneiform alignment research](docs/research-cuneiform-alignment.md)** — how
   line-level cuneiform is aligned to signs, including failed approaches and external
   sign-list validation.

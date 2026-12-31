@@ -142,7 +142,7 @@ for document in documents:
     print(F.docid.v(document), F.src_file.v(document))
 ```
 
-`docid` is useful scholarly metadata but is not globally unique in the current corpus. `src_file` distinguishes current source records; neither raw TF node numbers nor pre-alpha technical paths should be treated as timeless citation identifiers.
+`docid` is useful scholarly metadata but is not globally unique in the current corpus. `src_file` distinguishes current source records; neither raw TF node numbers nor file paths should be treated as timeless citation identifiers.
 
 ## Manuscript relations
 

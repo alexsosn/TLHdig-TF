@@ -3,7 +3,7 @@
 This is the single canonical installation page. Everything else in this repository links
 here rather than repeating install commands, so there is only one place to keep correct.
 
-TLHdig-TF is pre-alpha. `main` carries one supported current generated artifact,
+`main` carries one supported current generated artifact,
 `tf/0.5.0`. Its bytes and schema may change as correctness work lands, and historical
 generated snapshots are not a compatibility promise. Read
 [`../KNOWN-ISSUES.md`](../KNOWN-ISSUES.md) before drawing conclusions from the data.
@@ -111,7 +111,7 @@ than `check_build_manifest.py`, which verifies a full repository checkout includ
 converter identity and the optional provenance module — none of which a downloaded dataset
 carries.
 
-Because pre-alpha releases are replaced **under the same tag**, Text-Fabric 13.1
+If a release is replaced **under the same tag**, Text-Fabric 13.1
 may reuse cached app code even when that tag now points to a newer commit.
 For an **app-only UI update**, refresh just the app from the latest `main`
 while leaving the already downloaded release corpus cached:
@@ -127,7 +127,7 @@ keeps corpus acquisition on the normal release path. You can likewise run
 Python/CLI process after an update. This app-only shortcut is appropriate
 when the corpus itself is unchanged.
 
-When a pre-alpha rebuild also changes the **TF data**, a cached data copy can
+When a rebuild also changes the **TF data**, a cached data copy can
 fall behind. To force the current default-branch head for both app **and
 data**, instead of the cached release:
 
