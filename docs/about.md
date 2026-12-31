@@ -9,7 +9,7 @@ Two version identities are intentionally separate:
 - the **source version** identifies the pinned upstream TLHdig dataset used as conversion input;
 - the **TF version** identifies the current conversion model and generated Text-Fabric artifact.
 
-Current TF version: `0.4.0`.
+Current TF version: `0.5.0`.
 
 The current source/TF identities are also encoded in repository metadata and checked by the build-validation tooling. During pre-alpha, `main` supports one current generated artifact; older generated snapshots are not a compatibility surface.
 

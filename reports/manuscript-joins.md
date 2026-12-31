@@ -7,18 +7,18 @@ artifact without importing the production manuscript graph emitter.
 
 | check | count |
 |---|---:|
-| production-eligible source documents | 23,884 |
-| source apparatus blocks | 24,294 |
-| source fragment occurrences | 28,015 |
-| graph fragment occurrences | 28,015 |
-| source join statements | 3,603 |
-| unresolved source join statements | 30 |
-| unresolved source contexts preserved | 22 |
-| graph join statements | 3,603 |
-| source witness rows | 136,046 |
-| graph witness rows | 136,046 |
-| graph convenience `joined` edges | 3,538 |
-| global witness-source ownership checks | 106,101 |
+| production-eligible source documents | 24,128 |
+| source apparatus blocks | 24,493 |
+| source fragment occurrences | 28,329 |
+| graph fragment occurrences | 28,329 |
+| source join statements | 3,672 |
+| unresolved source join statements | 22 |
+| unresolved source contexts preserved | 14 |
+| graph join statements | 3,672 |
+| source witness rows | 139,043 |
+| graph witness rows | 139,043 |
+| graph convenience `joined` edges | 3,615 |
+| global witness-source ownership checks | 108,613 |
 | problems | 0 |
 
 The `joined` check accepts only direct source-backed block-local boundaries; it

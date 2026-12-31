@@ -1,59 +1,61 @@
 # Sign-language conservation
 
-TF version: `0.4.0`
+TF version: `0.5.0`
 
 ## Frozen population
 
-- source documents: **23,884**
-- source / non-anchor signs: **3,365,257**
-- recovered pre-line source signs: **22**
-- signs with effective source language: **3,365,102**
-- genuinely absent: **155**
-- synthetic anchors: **21,111** (language-free required)
+- source documents: **24,128**
+- source / non-anchor signs: **3,430,499**
+- recovered pre-line source signs: **16**
+- signs with effective source language: **3,430,348**
+- genuinely absent: **151**
+- synthetic anchors: **20,971** (language-free required)
 - source-attested unwrapped signs: **106** on 10 lines
 
 ## Winning source level
 
 | level | signs |
 | --- | ---: |
-| word | 40,261 |
-| colon | 64,696 |
-| line | 3,259,945 |
-| text | 200 |
-| absent | 155 |
+| word | 40,485 |
+| colon | 68,481 |
+| line | 3,321,148 |
+| text | 234 |
+| absent | 151 |
 
 ## Most frequent winning raw values
 
 | level | raw value | signs |
 | --- | --- | ---: |
-| line | `Hit` | 2,929,567 |
-| line | `Akk` | 143,961 |
-| line | `Hur` | 106,512 |
-| colon | `Hit` | 46,757 |
-| line | `Hat` | 39,618 |
-| line | `Luw` | 27,362 |
-| word | `Hur` | 21,939 |
+| line | `Hit` | 2,983,159 |
+| line | `Akk` | 149,436 |
+| line | `Hur` | 106,829 |
+| colon | `Hit` | 50,545 |
+| line | `Hat` | 39,700 |
+| line | `Luw` | 27,680 |
+| word | `Hur` | 22,521 |
 | colon | `Hur` | 11,730 |
-| word | `Luw` | 9,466 |
+| word | `Luw` | 9,481 |
 | line | `Sum` | 6,566 |
 | line | `Pal` | 5,653 |
-| colon | `Hat` | 4,629 |
-| word | `Akk` | 3,028 |
-| word | `Hit` | 2,052 |
-| word | `Hat` | 1,616 |
+| colon | `Hat` | 4,626 |
+| word | `Akk` | 3,032 |
+| word | `Hit` | 2,120 |
+| line | `ign` | 2,042 |
+| word | `Hat` | 1,627 |
 | colon | `Akk` | 1,532 |
-| word | `Sum` | 1,510 |
-| line | `ign` | 625 |
-| word | `Lin` | 594 |
-| text | `Hit` | 200 |
+| word | `Sum` | 1,512 |
+| text | `Hit` | 233 |
+| word | `Lin` | 136 |
 | line | `Hit> <w><note n='15' c=` | 53 |
 | word | `Pal` | 53 |
 | colon | `Luw` | 48 |
 | line | `Hit> <w><del_in/> … <del_fin/></w` | 21 |
-| line | `Hit> <w>¬¬¬</w` | 5 |
+| line | `5f_` | 5 |
+| line | `HLuw` | 3 |
 | word | `w` | 2 |
-| line | `5f_` | 2 |
+| text | `Akk` | 1 |
 | word | `𒉽` | 1 |
+| line | `Hittite` | 1 |
 
 ## Result
 

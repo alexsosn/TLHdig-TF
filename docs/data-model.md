@@ -1,6 +1,6 @@
 # Data model
 
-<!-- tf-node-types: sign analysis word cluster line layout edit paragraph colon column surface lex fragment document docgroup note joinstmt -->
+<!-- tf-node-types: sign analysis word cluster line layout edit paragraph colon column surface lex fragment document docgroup note joinstmt lineexpl -->
 
 The Text-Fabric slot type is `sign`. Slots preserve textual order and allow editorial spans to begin or end inside words. Other node types cover textual structure, analyses, editorial ranges and manuscript relations.
 
@@ -25,6 +25,8 @@ Analytical nodes should be queried as annotations over the textual graph. Their 
 ## Editorial nodes
 
 `cluster` nodes represent source editorial/damage spans such as deletion, lacuna, restoration and related constructs. `note` and `edit` nodes preserve other source annotations and editorial-history events where the current model supports them.
+
+`lineexpl` nodes preserve source `AO:LineNrExpl` text and source order separately from readings and footnotes. Each sits on its own synthetic empty slot (`type=empty`, `anchor=1`, no `sym`) at its source position, per [ADR-0001](architecture/ADR-0001-empty-slots-not-sidecars.md): `line` containment follows the source, `T.text()` renders nothing for it, and it never borrows a neighbouring reading. Optional `src_span` points into the source.
 
 See [Editorial markup](editorial.md) for interpretation rules.
 

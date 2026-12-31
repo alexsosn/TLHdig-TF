@@ -20,7 +20,7 @@ import urllib.request
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 MARKER = "TLHDIG_COLD_USER_DOWNLOAD_JSON="
 
 DOWNLOAD_CHILD = r'''
@@ -41,8 +41,8 @@ from verify_dataset import verify
 start = perf_counter()
 A = use("alexsosn/TLHdig-TF", silent="deep")
 assert A is not None and A.api is not None, "bare online use() could not load corpus"
-assert A.context.version == "0.4.0", ("wrong app version", A.context.version)
-cache = home / "text-fabric-data" / "github" / "alexsosn" / "TLHdig-TF" / "tf" / "0.4.0"
+assert A.context.version == "0.5.0", ("wrong app version", A.context.version)
+cache = home / "text-fabric-data" / "github" / "alexsosn" / "TLHdig-TF" / "tf" / "0.5.0"
 assert cache.is_dir(), ("no downloaded dataset", str(cache))
 manifest_path = cache / "BUILD-MANIFEST.json"
 assert manifest_path.is_file(), "downloaded release omitted BUILD-MANIFEST.json"

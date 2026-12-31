@@ -20,6 +20,6 @@ def test_historical_certification_entrypoints_and_modules_are_retired():
 
 
 def test_current_artifact_has_no_historical_certificate_pair():
-    current = ROOT / "tf" / "0.4.0"
+    current = ROOT / "tf" / "0.5.0"
     assert not (current / "BUILD-COMPLETE").exists()
     assert not (current / "RELEASE-CERTIFICATION.json").exists()

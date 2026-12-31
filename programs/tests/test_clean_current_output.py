@@ -31,8 +31,8 @@ def _reset(main: Path, provenance: Path, main_parent: Path, provenance_parent: P
 def test_reset_removes_complete_current_trees_but_not_sibling_versions(tmp_path: Path) -> None:
     main_parent = tmp_path / "tf"
     provenance_parent = tmp_path / "tf-provenance"
-    main = main_parent / "0.4.0"
-    provenance = provenance_parent / "0.4.0"
+    main = main_parent / "0.5.0"
+    provenance = provenance_parent / "0.5.0"
 
     _write(main / "obsolete.tf")
     _write(main / "BUILD-MANIFEST.json", "{}\n")
@@ -78,8 +78,8 @@ def test_reset_rejects_a_sibling_version_even_when_paths_are_direct_children(tmp
 def test_reset_validates_both_targets_before_deleting_either(tmp_path: Path) -> None:
     main_parent = tmp_path / "tf"
     provenance_parent = tmp_path / "tf-provenance"
-    main = main_parent / "0.4.0"
-    provenance = provenance_parent / "0.4.0"
+    main = main_parent / "0.5.0"
+    provenance = provenance_parent / "0.5.0"
     main_sentinel = _write(main / "keep-until-validation-completes.tf")
 
     external = tmp_path / "outside-provenance"
@@ -104,14 +104,14 @@ def test_reset_rejects_targets_outside_exact_current_version_slot(
 ) -> None:
     main_parent = tmp_path / "tf"
     provenance_parent = tmp_path / "tf-provenance"
-    valid_main = main_parent / "0.4.0"
-    valid_provenance = provenance_parent / "0.4.0"
+    valid_main = main_parent / "0.5.0"
+    valid_provenance = provenance_parent / "0.5.0"
     sentinel = _write(valid_main / "must-survive.tf")
 
     if case == "nested":
         main = valid_main / "nested"
     elif case == "wrong-parent":
-        main = tmp_path / "other" / "0.4.0"
+        main = tmp_path / "other" / "0.5.0"
     else:
         main = main_parent
 
@@ -123,7 +123,7 @@ def test_reset_rejects_targets_outside_exact_current_version_slot(
 
 def test_reset_rejects_symlinked_parent_without_following_it(tmp_path: Path) -> None:
     real_main_parent = tmp_path / "real-main"
-    real_main = real_main_parent / "0.4.0"
+    real_main = real_main_parent / "0.5.0"
     outside_sentinel = _write(real_main / "must-survive.tf")
     main_parent = tmp_path / "tf"
     try:
@@ -132,10 +132,10 @@ def test_reset_rejects_symlinked_parent_without_following_it(tmp_path: Path) -> 
         pytest.skip("directory symlinks unavailable on this platform")
 
     provenance_parent = tmp_path / "tf-provenance"
-    provenance = provenance_parent / "0.4.0"
+    provenance = provenance_parent / "0.5.0"
 
     with pytest.raises((ValueError, OSError), match="symlink|parent"):
-        _reset(main_parent / "0.4.0", provenance, main_parent, provenance_parent)
+        _reset(main_parent / "0.5.0", provenance, main_parent, provenance_parent)
 
     assert outside_sentinel.is_file()
 

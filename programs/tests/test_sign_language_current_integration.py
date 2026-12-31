@@ -14,7 +14,7 @@ from tlhdig.paths import ROOT
 
 
 def test_issue19_schema_version_is_current():
-    assert TF_VERSION == "0.4.0"
+    assert TF_VERSION == "0.5.0"
 
 
 def test_sign_language_remains_a_required_current_validation_gate():

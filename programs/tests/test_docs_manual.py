@@ -156,7 +156,8 @@ def test_readme_corpus_snapshot_matches_generated_reports():
         r"^\| 0 \| not aligned \| ([\d,]+) \|", alignment, re.M
     )
     assert level_zero
-    assert f"**{level_zero.group(1)} of the 407,950 lines" in known_issues
+    level_total = sum(int(n.replace(",", "")) for n in re.findall(r"^\| [0-4] \| [^|]+ \| ([\d,]+) \|", alignment, re.M))
+    assert f"**{level_zero.group(1)} of the {level_total:,} lines" in known_issues
 
 
 def test_browser_manual_only_promotes_smoke_proven_local_mode():

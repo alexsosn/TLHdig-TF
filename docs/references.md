@@ -2,9 +2,9 @@
 
 ## Source corpus
 
-TLHdig-TF is derived from **TLHdig 0.3 (Thesaurus Linguarum Hethaeorum digitalis)**, published by the Hethitologie-Portal Mainz team under CC-BY-4.0. The pinned source dataset used by this conversion is identified by DOI **10.5281/zenodo.20328284**. When the underlying Hittite corpus is the scholarly source being cited, cite that source dataset rather than treating this conversion as a replacement edition.
+TLHdig-TF is derived from **TLHdig 0.4 (Thesaurus Linguarum Hethaeorum digitalis)**, published by the Hethitologie-Portal Mainz team under CC-BY-4.0. The pinned source dataset used by this conversion is identified by DOI **10.5281/zenodo.24373727**. When the underlying Hittite corpus is the scholarly source being cited, cite that source dataset rather than treating this conversion as a replacement edition.
 
-- Source DOI: <https://doi.org/10.5281/zenodo.20328284>
+- Source DOI: <https://doi.org/10.5281/zenodo.24373727>
 - Source identity used by the build: [`../programs/corpus.sha256`](../programs/corpus.sha256)
 - Conversion citation metadata: [`../CITATION.cff`](../CITATION.cff)
 

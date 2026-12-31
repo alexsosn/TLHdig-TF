@@ -12,7 +12,7 @@ Selective loading avoids the memory cost of loading every feature:
 ```python
 from tf.fabric import Fabric
 
-TF = Fabric(locations="tf/0.4.0")
+TF = Fabric(locations="tf/0.5.0")
 api = TF.load(
     "sym after trans lemma gloss morph pos analyses lexeme selected "
     "cu_sign cu_aligned project docid collabel lnno src_file type width "

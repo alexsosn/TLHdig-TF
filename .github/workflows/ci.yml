@@ -28,7 +28,10 @@ jobs:
       # generated artifact (#47). Ordinary CI may report an availability skip;
       # complete current-build validation uses --mode release.
       - name: Bare acquisition resolves the current artifact
-        run: python programs/check_distribution.py --mode ordinary
+        run: |
+          git fetch --depth=1 origin main
+          deployed=$(git show FETCH_HEAD:app/config.yaml | python -c 'import sys,yaml; print(yaml.safe_load(sys.stdin)["provenanceSpec"]["version"])')
+          python programs/check_distribution.py --mode ordinary --tf-version "$deployed"
 
       - name: Show clean-user acquisition state
         if: always()
@@ -41,7 +44,7 @@ jobs:
 
       # Fail fast on a known stale public release before expensive corpus gates.
       - name: TLHdig web-link identity safety
-        run: python programs/research_weblink_ids.py --expect-duplicate-count 141 --expect-normalization-only-collision-count 25 --summary
+        run: python programs/research_weblink_ids.py --expect-duplicate-count 164 --expect-normalization-only-collision-count 27 --summary
 
       # Source identity is pinned independently of generated output.
       - name: Corpus identity
