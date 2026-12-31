@@ -1,6 +1,6 @@
 # Quality, validation and limitations
 
-TLHdig-TF has executable checks for source identity, repairs, textual conservation, morphology, structure, cuneiform, manuscript relations, provenance, app configuration and generated-output identity. These checks make specific invariants reproducible; they do not turn an unfinished pre-alpha corpus into a fully validated critical edition.
+TLHdig-TF has executable checks for source identity, repairs, textual conservation, morphology, structure, cuneiform, manuscript relations, provenance, app configuration and generated-output identity. The checks below describe what each comparison establishes and where editorial judgment is still required.
 
 ## Current-build validation
 

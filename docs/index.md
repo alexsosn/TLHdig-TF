@@ -1,6 +1,6 @@
 # TLHdig-TF researcher documentation
 
-TLHdig-TF is a pre-alpha Text-Fabric conversion of the TLHdig corpus. This manual describes the **current generated corpus**, its graph model, the distinctions preserved from the source, the information derived by the converter, and the limitations that still matter for research use.
+TLHdig-TF is a Text-Fabric conversion of the TLHdig corpus. This manual describes the **current generated corpus**, its graph model, the distinctions preserved from the source, the information derived by the converter, and the limitations that still matter for research use.
 
 The original TLHdig remains the authoritative interface for consulting individual texts. TLHdig-TF is intended primarily for corpus-scale querying and reproducible computational analysis.
 
@@ -33,4 +33,4 @@ The prose manual deliberately avoids duplicating large generated inventories. Fo
 - [`../reports/markers.md`](../reports/markers.md) and [`../reports/contract_a_graph.md`](../reports/contract_a_graph.md) for source-conservation checks;
 - [`RELEASE.md`](RELEASE.md) for current-build validation and `BUILD-MANIFEST.json` semantics.
 
-During pre-alpha the repository supports one current generated artifact. Its schema and bytes may change as correctness work lands; historical generated snapshots are not a compatibility promise.
+The repository supports one current generated artifact. Its schema and bytes may change as correctness work lands; historical generated snapshots are not a compatibility promise.

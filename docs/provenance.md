@@ -32,7 +32,7 @@ After a clean build passes the complete current validation suite, `tf/<TF_VERSIO
 - the validated source and TF versions;
 - the names of the validation gates that succeeded.
 
-`BUILD-MANIFEST.json` is current-build integrity/provenance metadata. It is not a recursive historical certification authority and does not promise compatibility with old pre-alpha generated snapshots. The output identity is deliberately not a raw byte-for-byte hash of the `@dateWritten` header line: that timestamp is canonicalized so semantically identical clean rebuilds can be compared, while every other tracked output path/content remains in the closed-world identity.
+`BUILD-MANIFEST.json` is current-build integrity/provenance metadata. It is not a recursive historical certification authority and does not promise compatibility with earlier snapshots. The output identity is deliberately not a raw byte-for-byte hash of the `@dateWritten` header line: that timestamp is canonicalized so semantically identical clean rebuilds can be compared, while every other tracked output path/content remains in the closed-world identity.
 
 See [`RELEASE.md`](RELEASE.md) for the exact build → validate → manifest workflow.
 

@@ -23,7 +23,7 @@ Verified against `agora-context-fabric` 0.1.0 and `cfabric-mcp` 0.1.7 as install
    followed by `loadAll()`.
 
 So the Agora contract is a committed Text-Fabric dataset at the configured `tf_path`, plus
-whatever source-revision policy the registry chooses. For TLHdig-TF the current pre-alpha
+whatever source-revision policy the registry chooses. For TLHdig-TF the current
 policy deliberately follows the upstream default branch: there is one mutable current
 artifact, and historical generated snapshots are not supported compatibility targets.
 
@@ -51,7 +51,7 @@ supported current artifact at `tf/0.5.0`:
 The original Agora entry used `5d5e9af248566222738f8ac65ab8f9bb1b6aed3c` with the
 now-retired historical `0.1.0` artifact. That pin predates every marker-conservation fix
 and must not be copied into current configuration. It belonged to the earlier publication
-model; the current pre-alpha registry deliberately follows the default branch instead.
+model; the current registry deliberately follows the default branch instead.
 
 `redistribution: unknown` was a fair reading of the early repository, because the licence
 table assigned everything outside `corpus/` to MIT, and that swept in `tf/`. A conversion
@@ -69,8 +69,8 @@ dataset answers the question by itself once detached from the repo.
 * **`docid` is not unique** — 164 values are shared by more than one document node — so a
   `(docid, collabel, lnno)` section address can be ambiguous. `docgroup` nodes record which
   records claim the same manuscript, but section addressing itself is still ambiguous.
-* **The build remains an integration prototype.** The damage and lexical layers are
-  present and independently checked where applicable; two files do not parse and one is encrypted; retained boundary repairs still need specialist review. See [KNOWN-ISSUES.md](../KNOWN-ISSUES.md).
+* **Three files are excluded.** Two XML files do not parse and one is encrypted.
+  Retained boundary repairs still need specialist review. See [KNOWN-ISSUES.md](../KNOWN-ISSUES.md).
 * **cfabric caches in `.cfm/`**, not `.tf/`, next to the dataset. Neither is committed.
 
 ## `get_text_formats()` returned nothing, and why that mattered

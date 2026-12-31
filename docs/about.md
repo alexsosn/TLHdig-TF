@@ -11,7 +11,7 @@ Two version identities are intentionally separate:
 
 Current TF version: `0.5.0`.
 
-The current source/TF identities are also encoded in repository metadata and checked by the build-validation tooling. During pre-alpha, `main` supports one current generated artifact; older generated snapshots are not a compatibility surface.
+The current source/TF identities are also encoded in repository metadata and checked by the build-validation tooling. `main` supports one current generated artifact; older generated snapshots are not a compatibility surface.
 
 ## What comes from the source
 
@@ -19,9 +19,9 @@ Source XML supplies the transliterated text, source document identifiers, struct
 
 Some values are transformed into graph-friendly representations. Derived fields and relations are documented by feature metadata and the domain pages in this manual. When a value is derived, that distinction matters: for example, sign-level cuneiform alignment is computed from line-level source material rather than copied directly from an upstream sign annotation.
 
-## Current maturity
+## Interpreting results
 
-TLHdig-TF is an integration prototype. It already has extensive source-conservation and corpus-validation checks, but known correctness and coverage problems remain. In particular, source repairs, excluded files, ambiguous document identifiers, incomplete modelling and partial cuneiform alignment all affect how results should be interpreted.
+Source repairs, excluded files, ambiguous document identifiers, incomplete modelling and partial cuneiform alignment all affect how results should be interpreted.
 
 Use [`../KNOWN-ISSUES.md`](../KNOWN-ISSUES.md) as the maintained register and generated reports for current counts. A green build means the implemented invariants hold for the current artifact; it does not mean every philological ambiguity has been resolved.
 
