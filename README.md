@@ -21,15 +21,6 @@ project**.
 
 ## Status
 
-**Current TF version: `0.5.0` — integration prototype. Do not use it as the sole basis for
-research conclusions yet.**
-
-The generated dataset is committed in [`tf/0.5.0/`](tf/0.5.0), the Text-Fabric app
-configuration is in [`app/`](app/), and the main build invariants are checked against the
-shipped artefact rather than only against converter internals. During pre-alpha this is the
-one supported current generated artifact; its contents may be replaced as the converter
-and schema evolve, without retaining every earlier generated snapshot on `main`.
-
 What is already in the build:
 
 - the full sign/word/line/document hierarchy plus analytical layers including `analysis`,
@@ -49,7 +40,7 @@ Important remaining limitations:
 - `docid` is not globally unique: 164 values occur on more than one document node;
 - some spans affected by boundary-moving repairs are explicitly excluded from strict
   byte-for-byte Contract A verification; see [`reports/contract_a_graph.md`](reports/contract_a_graph.md);
-- sign-level cuneiform is incomplete and alignment confidence differs by mechanism — use
+- sign-level cuneiform is incomplete, and alignment confidence differs by mechanism — use
   [`reports/alignment.md`](reports/alignment.md), not coverage alone, when filtering it.
 
 The complete, maintained list is in **[KNOWN-ISSUES.md](KNOWN-ISSUES.md)**. Generated
