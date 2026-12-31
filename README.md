@@ -4,6 +4,8 @@
 
 # TLHdig-TF
 
+[![Zenodo DOI for TLHdig-TF 0.5.0: 10.5281/zenodo.25835150](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25835150-1682D4?logo=zenodo&logoColor=white)](https://zenodo.org/records/25835150)
+
 A [Text-Fabric](https://github.com/annotation/text-fabric) conversion of **TLHdig**
 (*Thesaurus Linguarum Hethaeorum digitalis*), the largest digital corpus of Hittite
 cuneiform transliterations.
