@@ -75,7 +75,7 @@ assert {"URU", "ŠEŠ", "QÍ", "BÍ", "MA", "DAM", "MEŠ"} <= seen31
 # #159's actual original-source line recovered from malformed nested <w>.
 doc41 = document_for("CTH 479_XML_BESRIT/KBo 41.49+.xml")
 label = "{€1+2+3} Rs. III 2/2′"
-lines = [n for n in L.d(doc41, otype="line") if F.lnr.v(n) == label]
+lines = [n for n in L.d(doc41, otype="line") if (F.lnr.v(n) or "").strip() == label]
 assert len(lines) == 1, ("wrong repaired source section", lines)
 signs = [F.sym.v(s) for s in L.d(lines[0], otype="sign") if F.sym.v(s)]
 assert signs == ["pé", "e", "da", "an", "zi"], ("lost source reading", signs)
