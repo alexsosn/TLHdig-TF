@@ -12,7 +12,7 @@ the node counts in the shipped `otype.tf`.
 | `<note>` | `note` | 12,804 | 12,804 | OK |
 | `<w>` (top level) | `word`+`layout` | 1,677,967 | 1,677,967 | OK |
 
-Additional source-backed inferred lexical groups: 41 (not counted as literal <w> elements).
+Additional source-backed inferred lexical groups: 393 (not counted as literal <w> elements).
 
 No known top-level `<w>` deficit remains; any missing or surplus node fails this gate.
 

@@ -11,7 +11,7 @@
 @valueType=str
 @version=0.5.0
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-12T12:43:20+00:00Z
+@dateWritten=2026-12-12T19:16:08+00:00Z
 
-6139846	{€1} | €1
-6139847	{€2} | €2
+6140504	{€1} | €1
+6140505	{€2} | €2

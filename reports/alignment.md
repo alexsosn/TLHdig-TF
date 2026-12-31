@@ -6,19 +6,19 @@ with the independently learned reading -> sign table.
 
 | level | meaning | lines | | disagrees with `signmap.tsv` |
 |---:|---|---:|---:|---:|
-| 0 | not aligned | 43,950 | 10.6% | -- |
-| 1 | counts matched, zipped | 196,639 | 47.6% | 0.02% of 1,598,443 (same evidence) |
+| 0 | not aligned | 43,837 | 10.6% | -- |
+| 1 | counts matched, zipped | 196,731 | 47.6% | 0.02% of 1,599,043 (same evidence) |
 | 2 | damage placeholders absorbed | 110,289 | 26.7% | 0.33% of 667,817 |
-| 3 | compound logogram expanded | 62,198 | 15.1% | 0.09% of 665,168 |
+| 3 | compound logogram expanded | 62,219 | 15.1% | 0.09% of 665,297 |
 
 Mechanisms actually run, which the level alone cannot say:
 
-- `zip`: 196,639 lines
+- `zip`: 196,731 lines
 - `damage`: 110,289 lines
-- `compound`: 42,934 lines
+- `compound`: 42,955 lines
 - `damage compound`: 19,264 lines
 
-- signs carrying `cu_sign`: **3,068,784** of 3,451,470 (88.9%)
+- signs carrying `cu_sign`: **3,069,544** of 3,452,128 (88.9%)
 
 Level 1 is checked against a table learned from level-1 lines, so that column
 is the same evidence twice and is reported, not enforced; its independent

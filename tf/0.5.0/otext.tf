@@ -14,5 +14,5 @@
 @title=Thesaurus Linguarum Hethaeorum digitalis
 @version=0.5.0
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-12T12:43:48+00:00Z
+@dateWritten=2026-12-12T19:16:36+00:00Z
 

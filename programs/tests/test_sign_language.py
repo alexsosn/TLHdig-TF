@@ -390,11 +390,42 @@ def test_beta04_source_language_census_cannot_hide_anchor_or_sign_drift():
     checker = _checker_module()
     src = Counter(checker.BETA04_SOURCE_COUNTS)
     src["expected_anchors"] = 20_960
-    graph = Counter(documents=24_128, source_signs=3_430_499,
-                    with_lang=3_430_348, anchors=20_960)
+    graph = Counter(documents=24_128,
+                    source_signs=src["source_signs"],
+                    with_lang=src["with_lang"], anchors=20_960)
     assert checker.beta04_target_problems(src, graph) == []
     graph["anchors"] += 1
     assert checker.beta04_target_problems(src, graph)
     graph["anchors"] -= 1
     src["postline_level_word"] += 1
     assert checker.beta04_target_problems(src, graph)
+
+
+def test_residual_census_counts_lines_whose_reading_sits_outside_every_word():
+    """#158: readable source text no <w> wraps is invisible to the graph."""
+    from lxml import etree as ET
+    checker = _checker_module()
+    ns = 'xmlns:AO="http://hethiter.net/ns/AO/1.0"'
+
+    def count(body):
+        return checker.unwrapped_residual_lines(ET.fromstring(f"<text {ns}>{body}</text>"))
+
+    assert count('<lb lnr="1"/> <w>nu</w> <w>x</w>') == 0
+    assert count('<lb lnr="1"/> <w>nu</w> ku-it') == 1
+    # The reviewer's KBo 13.67 shape: a tail after the paragraph and the
+    # paragraph's own content both belong to the line opened before it.
+    assert count('<lb lnr="1"/> <sGr>DINGIR</sGr> <P___Standard> '
+                 '<AO:LineNrExpl>Vs. 14′</AO:LineNrExpl> nu</P___Standard>'
+                 '<lb lnr="2"/> <w>a</w>') == 1
+    # A tail after a paragraph that opened a new line is that new line's.
+    assert count('<lb lnr="1"/> <w>a</w> <P___Standard><lb lnr="2"/></P___Standard> '
+                 'ku-it') == 1
+    # Editorial labels, notes, gaps, damage and pre-line headers are not readings.
+    assert count('<lb lnr="1"/> <AO:LineNrExpl>obv. I</AO:LineNrExpl> '
+                 '<note c="a"/> <gap c="x"/> x x <del_in/>') == 0
+    assert count('KUB 45.29 <lb lnr="1"/> <w>nu</w>') == 0
+    # Source debris and punctuation the tokenizer types as readings (KUB 43.67's
+    # '"/>' after malformed tags, paragraph signs, separators) are not readings.
+    assert count('<lb lnr="1"/> <w>nu</w>"/> § === ¬¬¬') == 0
+    assert count('<AO:Manuscripts><AO:TxtPubl>KBo 1</AO:TxtPubl></AO:Manuscripts>'
+                 '<lb lnr="1"/> <w>nu</w>') == 0

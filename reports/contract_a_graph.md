@@ -6,10 +6,10 @@ the signs the word actually carries in the dataset.
 
 | check | count |
 |---|---:|
-| words with a `src_span` | 1,261,699 |
+| words with a `src_span` | 1,262,051 |
 | span is a `<w>` element | 1,261,658 |
-| source-backed unwrapped group | 41 |
-| slice reproduces the graph's signs | 1,261,661 |
+| source-backed unwrapped group | 393 |
+| slice reproduces the graph's signs | 1,262,013 |
 | exact source interval, reviewed syntax repair reproduces graph | 8 |
 | skipped (known_lossy.txt) | 30 |
 | skipped (contract_a_known.txt) | 832 |

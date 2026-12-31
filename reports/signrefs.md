@@ -12,19 +12,19 @@ not a count of independent agreement.
 
 | | signs | |
 |---|---:|---:|
-| every list that knows it agrees | 2,669,350 | 87.0% |
-| the lists are split | 138,420 | 4.5% |
-| every list that knows it disagrees | 26,955 | 0.9% |
-| no list knows the reading | 49,359 | 1.6% |
-| placeholder, no list applies | 184,700 | 6.0% |
+| every list that knows it agrees | 2,669,986 | 87.0% |
+| the lists are split | 138,444 | 4.5% |
+| every list that knows it disagrees | 26,962 | 0.9% |
+| no list knows the reading | 49,365 | 1.6% |
+| placeholder, no list applies | 184,787 | 6.0% |
 
 By how the line was aligned:
 
 | level | agree | split | outvoted | unknown | outvoted of judged |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 1,450,791 | 54,363 | 5,030 | 25,718 | 0.33% |
+| 1 | 1,451,307 | 54,374 | 5,031 | 25,724 | 0.33% |
 | 2 | 573,252 | 21,842 | 4,195 | 11,473 | 0.70% |
-| 3 | 645,307 | 62,215 | 17,730 | 12,168 | 2.44% |
+| 3 | 645,427 | 62,228 | 17,736 | 12,168 | 2.45% |
 
 ## Where every list disagrees with us
 
@@ -35,7 +35,7 @@ deserve looking at first.
 
 | reading | ours | the lists say | lists | signs |
 |---|---|---|---:|---:|
-| `2` | 𒁹𒁹 | 𒈫 𒉝 | 5 | 7,788 |
+| `2` | 𒁹𒁹 | 𒈫 𒉝 | 5 | 7,794 |
 | `BANŠUR` | 𒌷𒍏 | 𒌷 𒍎 | 2 | 3,801 |
 | `EZEN₄` | 􀀉 | 𒂡 x 𒊺 | 1 | 2,630 |
 | `wa` | 𒊀 | 𒁀 𒉿 | 5 | 2,533 |
@@ -68,10 +68,10 @@ is contested between houses; we are not the outlier.
 
 | reading | ours | signs |
 |---|---|---:|
-| `wa` | 𒉿 | 50,059 |
-| `MEŠ` | 𒈨𒌍 | 32,791 |
-| `in` | 𒅔 | 12,391 |
-| `3` | 𒐈 | 5,426 |
+| `wa` | 𒉿 | 50,062 |
+| `MEŠ` | 𒈨𒌍 | 32,802 |
+| `in` | 𒅔 | 12,392 |
+| `3` | 𒐈 | 5,428 |
 | `šar` | 𒊬 | 4,109 |
 | `KAM` | 𒄰 | 3,789 |
 | `SÌR` | 𒂡 | 2,738 |
@@ -80,7 +80,7 @@ is contested between houses; we are not the outlier.
 | `4` | 𒐼 | 1,703 |
 | `GIG` | 𒈪𒉭 | 1,568 |
 | `il` | 𒅋 | 1,467 |
-| `5` | 𒐊 | 1,309 |
+| `5` | 𒐊 | 1,310 |
 | `TU₇` | 𒄰 | 1,061 |
 | `kal` | 𒆗 | 1,001 |
 
